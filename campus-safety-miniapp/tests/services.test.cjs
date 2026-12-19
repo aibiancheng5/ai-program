@@ -56,6 +56,78 @@ test('上报服务：示例数据、统计、提交、排序和持久化', () =>
   assert.equal(constants.QUICK_LOCATIONS.length, 5);
 });
 
+test('记录筛选：正常筛选、无结果和返回全部都不修改底层数据', () => {
+  const records = [
+    {
+      id: 'filter-electric',
+      type: 'electric',
+      location: '宿舍楼',
+      description: '插排发热',
+      photoPath: '',
+      status: 'reported',
+      createdAt: 5000,
+      isDemo: false
+    },
+    {
+      id: 'filter-fire',
+      type: 'fire',
+      location: '教学楼',
+      description: '楼道堆物',
+      photoPath: '',
+      status: 'processing',
+      createdAt: 4000,
+      isDemo: false
+    },
+    {
+      id: 'filter-facility',
+      type: 'facility',
+      location: '实验楼',
+      description: '灯罩松动',
+      photoPath: '',
+      status: 'done',
+      createdAt: 3000,
+      isDemo: false
+    }
+  ];
+  store[constants.STORAGE_KEY] = JSON.parse(JSON.stringify(records));
+  const before = JSON.stringify(store[constants.STORAGE_KEY]);
+
+  assert.deepEqual(
+    constants.HAZARD_FILTERS.map((item) => item.key),
+    ['all', 'electric', 'fire', 'facility', 'environment', 'other'],
+    '筛选项应为全部加五类隐患，且顺序固定'
+  );
+  assert.equal(constants.HAZARD_FILTERS[0].label, '全部');
+
+  const all = reportService.getReportsByType('all');
+  assert.deepEqual(all.map((item) => item.id), ['filter-electric', 'filter-fire', 'filter-facility']);
+
+  const electric = reportService.getReportsByType('electric');
+  assert.deepEqual(electric.map((item) => item.id), ['filter-electric']);
+  assert.ok(electric.every((item) => item.type === 'electric'));
+  assert.equal(electric[0].typeLabel, '用电安全');
+
+  const fire = reportService.getReportsByType('fire');
+  assert.deepEqual(fire.map((item) => item.id), ['filter-fire']);
+
+  const empty = reportService.getReportsByType('environment');
+  assert.deepEqual(empty, [], '无结果类型必须返回空数组，不能混入其他类型');
+
+  const input = [{ id: 'a', type: 'fire' }, { id: 'b', type: 'electric' }];
+  const filtered = reportService.filterReports(input, 'fire');
+  assert.deepEqual(filtered.map((item) => item.id), ['a']);
+  assert.notEqual(filtered, input, 'filterReports 应返回新数组');
+  assert.equal(input.length, 2, 'filterReports 不应修改入参数组');
+
+  assert.deepEqual(reportService.getStats(), { total: 3, pending: 2, done: 1 }, '统计仍应基于全部记录');
+  assert.deepEqual(
+    reportService.getReportsByType('all').map((item) => item.id),
+    all.map((item) => item.id),
+    '返回全部后应恢复完整列表'
+  );
+  assert.equal(JSON.stringify(store[constants.STORAGE_KEY]), before, '筛选前后本地存储必须完全不变');
+});
+
 test('本地规则版 AI：高风险、中风险、低风险和摘要', async () => {
   assert.equal(knowledge.length, 8);
   assert.ok(knowledge.every((item) => item.id && item.title && item.desc && item.action));

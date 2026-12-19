@@ -1,0 +1,11 @@
+✔ 项目结构与入口文件完整 (5.0353ms)
+✔ 所有 JSON 可解析，页面事件处理函数存在于对应 JS (10.0826ms)
+✔ 所有相对 require 都能解析 (8.9967ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27.9678

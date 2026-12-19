@@ -1,0 +1,35 @@
+[
+  {
+    "id": "campus-structure",
+    "kind": "command",
+    "command": ["node", "tests/structure.test.cjs"],
+    "timeoutMs": 30000,
+    "required": true
+  },
+  {
+    "id": "campus-services",
+    "kind": "command",
+    "command": ["node", "tests/services.test.cjs"],
+    "timeoutMs": 30000,
+    "required": true
+  },
+  {
+    "id": "campus-pages",
+    "kind": "command",
+    "command": ["node", "tests/pages.test.cjs"],
+    "timeoutMs": 30000,
+    "required": true
+  },
+  {
+    "id": "campus-file-app",
+    "kind": "command",
+    "command": ["node", "tests/file-app.test.cjs"],
+    "timeoutMs": 30000,
+    "required": true
+  },
+  {
+    "id": "wechat-ui",
+    "kind": "manual",
+    "required": true
+  }
+]

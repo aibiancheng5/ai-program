@@ -12,6 +12,10 @@ const TYPE_MAP = HAZARD_TYPES.reduce((map, item) => {
   return map;
 }, {});
 
+// 记录页筛选项与类型枚举共用同一份配置；“全部”只表示展示范围，不是新的隐患类型。
+const ALL_FILTER = { key: 'all', label: '全部' };
+const HAZARD_FILTERS = [ALL_FILTER].concat(HAZARD_TYPES);
+
 const STATUS_MAP = {
   reported: { label: '已上报' },
   processing: { label: '处理中' },
@@ -27,6 +31,7 @@ const DRAFT_KEY = 'campus_safety_report_draft_v1';
 module.exports = {
   HAZARD_TYPES,
   TYPE_MAP,
+  HAZARD_FILTERS,
   STATUS_MAP,
   QUICK_LOCATIONS,
   STORAGE_KEY,

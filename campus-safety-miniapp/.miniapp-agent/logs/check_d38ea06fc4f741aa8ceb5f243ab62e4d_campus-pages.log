@@ -1,0 +1,10 @@
+✔ 上报页：选择照片、填写、提交并跳转记录页 (1019.3333ms)
+✔ AI 小助手：生成建议并带入上报页 (14.2881ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1037.1312
