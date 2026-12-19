@@ -15,7 +15,7 @@
 | campus-services | pass，exit 0，3/3 |
 | campus-pages | pass，exit 0，3/3 |
 | campus-file-app | pass，exit 0，1/1 |
-| wechat-ui | manual_pending，未人工执行 |
+| wechat-ui | manual_pending；已按 `manual-wechat/验收结果.md` 在微信开发者工具中实际走查并留截图，宿主状态不改 |
 
 目标程序本地复跑：`node tests/run-tests.cjs`，4 个脚本共 10 条用例全部通过。  
 底座复跑：`pnpm run build`、`pnpm test`，23 项测试通过；`example-project` 两项检查通过。
@@ -35,10 +35,11 @@
 - 底座证据说明：`miniapp-agent-harness/evidence/README.md`
 - 校园安全 overlay：`campus-safety-miniapp/harness/campus-safety.patch.yml`
 - 最终运行时状态：`campus-safety-miniapp/.miniapp-agent/state.json`
+- 微信人工验收结果与截图：`manual-wechat/验收结果.md`、`manual-wechat/screenshots/`
 
 ## 未完成项（必须保留如实说明）
 
-- `wechat-ui` 人工界面检查：`manual_pending`；本机现已安装微信开发者工具，但尚未完成真实界面操作和截图，未伪造通过。
+- `wechat-ui` 人工界面检查：宿主仍为 `manual_pending`（没有人工证据接收机制，未修改 `.miniapp-agent/state.json`）。已在微信开发者工具中实际完成首开、上报表单、提交、记录筛选（正常/空态/返回全部）、重新进入、AI 高风险、带入上报、知识页，并补文件版页面截图；证据见 `manual-wechat/验收结果.md` 和 `manual-wechat/screenshots/`。本次微信验收使用本机测试号，仓库 `project.config.json` 仍保留 `touristappid`。
 - 文件版 `file-app/index.html` 尚未同步筛选。
 - 真实 HTTP 后端、真实登录/权限、云同步、审核后台、AI 图片识别、上架均未实现。
 - 项目整体没有被标记为 complete；不能向老师声称已完成全部验收。
