@@ -1,0 +1,43 @@
+<view class="page knowledge-page">
+  <view class="knowledge-header">
+    <view class="knowledge-eyebrow">安全知识</view>
+    <view class="knowledge-heading">每天记住一点，遇事少一点慌</view>
+  </view>
+
+  <view class="emergency-card">
+    <view class="emergency-title">紧急情况，先保证自身安全</view>
+    <view class="emergency-row">
+      <view
+        class="emergency-item"
+        wx:for="{{emergencyNumbers}}"
+        wx:key="phone"
+        data-phone="{{item.phone}}"
+        bindtap="callPhone"
+        hover-class="card-hover"
+      >
+        <view class="emergency-label">{{item.label}}</view>
+        <view class="emergency-phone">{{item.phone}}</view>
+      </view>
+    </view>
+    <view class="emergency-tip">点击号码可直接拨打</view>
+  </view>
+
+  <view class="knowledge-list">
+    <view class="knowledge-card" wx:for="{{list}}" wx:key="id">
+      <view class="knowledge-head">
+        <view class="knowledge-icon tone-{{item.tone}}">{{item.icon}}</view>
+        <view class="knowledge-headtext">
+          <view class="knowledge-category">{{item.category}}</view>
+          <view class="knowledge-title">{{item.title}}</view>
+        </view>
+      </view>
+      <view class="knowledge-desc">{{item.desc}}</view>
+      <view class="knowledge-action">
+        <text class="action-label">怎么做</text>
+        <text class="action-text">{{item.action}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="footnote">内容仅作校园日常安全提醒，紧急情况请拨打上方电话。</view>
+</view>

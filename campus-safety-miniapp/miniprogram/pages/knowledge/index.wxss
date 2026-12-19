@@ -1,0 +1,174 @@
+.knowledge-page {
+  padding-top: 22rpx;
+}
+
+.knowledge-header {
+  margin: 8rpx 4rpx 26rpx;
+}
+
+.knowledge-eyebrow {
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+  color: #0F766E;
+}
+
+.knowledge-heading {
+  margin-top: 12rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0F172A;
+}
+
+.emergency-card {
+  padding: 26rpx;
+  border: 1rpx solid #F7D8D2;
+  border-radius: 28rpx;
+  background: #FFF8F6;
+  box-shadow: 0 12rpx 36rpx rgba(185, 28, 28, 0.05);
+}
+
+.emergency-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #7F1D1D;
+}
+
+.emergency-row {
+  display: flex;
+  margin-top: 20rpx;
+}
+
+.emergency-item {
+  flex: 1;
+  padding: 16rpx 8rpx;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.emergency-item + .emergency-item {
+  margin-left: 14rpx;
+}
+
+.emergency-label {
+  font-size: 22rpx;
+  color: #64748B;
+}
+
+.emergency-phone {
+  margin-top: 6rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #DC2626;
+}
+
+.emergency-tip {
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  color: #B45353;
+  text-align: center;
+}
+
+.knowledge-list {
+  margin-top: 26rpx;
+}
+
+.knowledge-card {
+  margin-bottom: 22rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 12rpx 36rpx rgba(15, 23, 42, 0.05);
+}
+
+.knowledge-head {
+  display: flex;
+  align-items: center;
+}
+
+.knowledge-icon {
+  flex-shrink: 0;
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  font-size: 42rpx;
+  line-height: 88rpx;
+  text-align: center;
+}
+
+.tone-fire {
+  background: #FEE2E2;
+}
+
+.tone-electric {
+  background: #FEF3C7;
+}
+
+.tone-lab {
+  background: #EDE9FE;
+}
+
+.tone-environment {
+  background: #D1FAE5;
+}
+
+.tone-facility {
+  background: #DBEAFE;
+}
+
+.tone-other {
+  background: #E2E8F0;
+}
+
+.knowledge-headtext {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.knowledge-category {
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #0F766E;
+}
+
+.knowledge-title {
+  margin-top: 6rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #0F172A;
+}
+
+.knowledge-desc {
+  margin-top: 18rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.knowledge-action {
+  margin-top: 18rpx;
+  padding: 20rpx 22rpx;
+  border-left: 6rpx solid #0F766E;
+  border-radius: 0 18rpx 18rpx 0;
+  background: #F8FCFA;
+}
+
+.action-label {
+  display: block;
+  margin-bottom: 6rpx;
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #0F766E;
+  letter-spacing: 1rpx;
+}
+
+.action-text {
+  font-size: 24rpx;
+  line-height: 1.65;
+  color: #475569;
+}

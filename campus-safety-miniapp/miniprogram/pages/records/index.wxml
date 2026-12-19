@@ -1,0 +1,42 @@
+<view class="page records-page">
+  <view wx:if="{{reports.length}}" class="summary-card">
+    <view class="summary-label">我的安全上报</view>
+    <view class="summary-count">{{stats.total}}</view>
+    <view class="summary-sub">待处理 {{stats.pending}} 条 · 已处理 {{stats.done}} 条</view>
+  </view>
+
+  <view wx:if="{{reports.length}}" class="records-list">
+    <view class="report-card" wx:for="{{reports}}" wx:key="id">
+      <view class="report-head">
+        <view class="type-pill type-{{item.type}}">{{item.typeLabel}}</view>
+        <view class="status-badge status-{{item.status}}">{{item.statusLabel}}</view>
+      </view>
+
+      <view class="report-location">{{item.location}}</view>
+      <view class="report-desc">{{item.description}}</view>
+
+      <image
+        wx:if="{{item.photoPath}}"
+        class="report-photo"
+        src="{{item.photoPath}}"
+        mode="aspectFill"
+        bindtap="previewPhoto"
+        data-src="{{item.photoPath}}"
+      ></image>
+
+      <view class="report-foot">
+        <text>{{item.timeText}}</text>
+        <text wx:if="{{item.isDemo}}" class="demo-badge">示例数据</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-box">
+    <view class="empty-icon">📭</view>
+    <view class="empty-title">还没有上报记录</view>
+    <view class="empty-desc">发现安全隐患时，拍下照片告诉我们。</view>
+    <button class="btn-primary empty-btn" bindtap="goReport">去上报</button>
+  </view>
+
+  <view class="footnote">演示版 · 上报数据保存在本机，换设备不会同步</view>
+</view>

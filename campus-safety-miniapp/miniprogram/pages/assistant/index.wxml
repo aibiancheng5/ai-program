@@ -1,0 +1,59 @@
+<view class="page assistant-page">
+  <view class="assistant-hero">
+    <view class="hero-badge">AI · 安全建议</view>
+    <view class="hero-title">拿不准风险大小？</view>
+    <view class="hero-sub">描述你看到的隐患，小助手会给出一个初步判断和处理建议。</view>
+  </view>
+
+  <view class="ask-card">
+    <view class="field-title field-title-first">隐患类型 <text class="field-optional">可选</text></view>
+    <view class="chip-row">
+      <view
+        class="chip {{type === item.key ? 'chip-active' : ''}}"
+        wx:for="{{types}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="selectType"
+      >{{item.label}}</view>
+    </view>
+
+    <view class="field-title">描述你看到的情况</view>
+    <textarea
+      class="textarea"
+      placeholder="例如：宿舍楼走廊里有插排插着三个电器，电线摸起来有点热..."
+      placeholder-class="input-placeholder"
+      value="{{description}}"
+      maxlength="200"
+      bindinput="onDescriptionInput"
+    ></textarea>
+    <view class="counter">{{descLength}}/200</view>
+
+    <button
+      class="btn-primary ask-btn"
+      bindtap="getSuggestion"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >{{loading ? '正在分析...' : '获取安全建议'}}</button>
+    <view class="mode-note">{{modeText}} · 建议仅供参考，紧急情况请直接拨打 119/120</view>
+  </view>
+
+  <view wx:if="{{result}}" class="result-card level-{{result.level}}">
+    <view class="result-top">
+      <view class="result-kicker">初步判断</view>
+      <view class="level-badge level-{{result.level}}">{{result.levelLabel}}</view>
+    </view>
+    <view class="result-summary">{{result.summary}}</view>
+
+    <view class="suggestion-list">
+      <view class="suggestion-item" wx:for="{{result.suggestions}}" wx:key="*this">
+        <view class="suggestion-dot"></view>
+        <view class="suggestion-text">{{item}}</view>
+      </view>
+    </view>
+
+    <button class="btn-secondary result-btn" bindtap="useReport">用这段描述去上报</button>
+    <view class="result-source">{{result.source === 'cloud' ? '由云端 AI 生成 · 仅供参考' : '由本地安全规则生成 · 演示兜底方案'}}</view>
+  </view>
+
+  <view class="footnote">安全无小事。遇到明火、漏电、燃气泄漏等情况，请先远离现场并联系老师或拨打紧急电话。</view>
+</view>

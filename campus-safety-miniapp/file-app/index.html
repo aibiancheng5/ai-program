@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="description" content="校园安全随手拍文件版：发现隐患，随手拍下，本地演示。" />
+  <title>校园安全随手拍 · 文件版</title>
+  <style>
+    :root {
+      --primary: #0F766E;
+      --primary-dark: #115E59;
+      --primary-deep: #0B4F4A;
+      --primary-soft: #DDF5F0;
+      --primary-pale: #F0FBF8;
+      --bg: #F4F8F6;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --light: #94A3B8;
+      --line: #E6EEEA;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+      --blue: #1D4ED8;
+      --blue-bg: #DBEAFE;
+      --green: #047857;
+      --green-bg: #D1FAE5;
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+      --shadow-strong: 0 24px 48px rgba(15, 118, 110, 0.22);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(circle at top left, #D7EFE8 0, #EEF7F3 36%, #F6FAF8 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea { font: inherit; }
+    button {
+      border: 0;
+      padding: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(15, 118, 110, 0.28);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      width: min(480px, 100vw);
+      height: calc(100vh - 32px);
+      height: calc(100dvh - 32px);
+      margin: 16px 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg);
+      border-radius: 28px;
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.18);
+    }
+
+    .navbar {
+      position: relative;
+      z-index: 4;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-title {
+      max-width: 68%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: 0.2px;
+    }
+    .nav-back {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      width: 40px;
+      height: 40px;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--ink);
+    }
+    .nav-back:hover { background: #F1F5F9; }
+    .nav-back svg { width: 24px; height: 24px; }
+    .file-badge {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .content {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px 16px 28px;
+      scrollbar-width: none;
+    }
+    .content::-webkit-scrollbar { width: 0; height: 0; }
+
+    .storage-warn {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border: 1px solid #F3D9A4;
+      border-radius: 12px;
+      background: #FFF7E6;
+      color: #92400E;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .footnote {
+      margin: 18px 0 0;
+      color: var(--light);
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* ===== 通用控件 ===== */
+    .btn-primary, .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.22);
+    }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: default; box-shadow: none; }
+    .btn-secondary {
+      min-height: 44px;
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1.5px solid #B7DED6;
+      font-size: 14px;
+    }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      min-height: 36px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 8px 16px rgba(15, 118, 110, 0.18);
+    }
+
+    .field-title {
+      display: block;
+      margin: 18px 0 8px;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .field-title.first { margin-top: 0; }
+    .field-optional {
+      margin-left: 6px;
+      color: var(--light);
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .type-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .type-electric { background: #FEF3C7; color: var(--amber); }
+    .type-fire { background: #FEE2E2; color: var(--red); }
+    .type-facility { background: #DBEAFE; color: var(--blue); }
+    .type-environment { background: #D1FAE5; color: var(--green); }
+    .type-other { background: #E2E8F0; color: #475569; }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .status-reported { background: #FEF3C7; color: var(--amber); }
+    .status-processing { background: #DBEAFE; color: var(--blue); }
+    .status-done { background: #D1FAE5; color: var(--green); }
+
+    /* ===== 首页 ===== */
+    .home-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2px 2px 16px;
+    }
+    .greeting { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.35; }
+    .greeting-sub { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .avatar {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      margin-left: 12px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 38px;
+      text-align: center;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 184px;
+      padding: 22px 20px 24px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 58%, var(--primary-deep) 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-strong);
+    }
+    .hero-circle {
+      position: absolute;
+      top: -80px;
+      right: -60px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .hero-body { position: relative; z-index: 1; }
+    .hero-eyebrow { margin: 0; color: rgba(255, 255, 255, 0.74); font-size: 11px; letter-spacing: 1px; }
+    .hero-title { margin: 9px 0 0; font-size: 23px; font-weight: 700; line-height: 1.3; letter-spacing: 0.5px; }
+    .hero-desc { margin: 8px 0 0; max-width: 270px; color: rgba(255, 255, 255, 0.78); font-size: 12px; line-height: 1.6; }
+    .hero-btn {
+      display: inline-block;
+      height: 38px;
+      margin-top: 14px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 38px;
+    }
+    .hero-mark {
+      position: absolute;
+      right: 18px;
+      bottom: 20px;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 23px;
+      line-height: 43px;
+      text-align: center;
+    }
+
+    .stats-card {
+      display: flex;
+      align-items: center;
+      margin-top: 12px;
+      padding: 14px 4px;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .stat { flex: 1; text-align: center; }
+    .stat-num { color: var(--ink); font-size: 22px; font-weight: 700; line-height: 1.2; }
+    .stat-label { margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .stat-line { width: 1px; height: 24px; background: #E8EFEC; }
+
+    .assistant-card {
+      display: flex;
+      align-items: center;
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid #D3EEE7;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #E8F7F3 0%, #F7FCFA 100%);
+    }
+    .assistant-icon {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #2B9C8F);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 42px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .assistant-info { flex: 1; min-width: 0; margin-left: 11px; }
+    .assistant-title { font-size: 15px; font-weight: 600; }
+    .assistant-sub { margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .chevron { margin-left: 8px; color: var(--primary); font-size: 22px; line-height: 1; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 2px 10px;
+    }
+    .section-title { margin: 0; font-size: 16px; font-weight: 650; }
+    .section-more { color: var(--primary); font-size: 12px; }
+
+    .report-mini {
+      margin-bottom: 10px;
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .report-mini-top { display: flex; align-items: center; justify-content: space-between; }
+    .report-mini-location { margin: 9px 0 0; font-size: 14px; font-weight: 600; }
+    .report-mini-desc {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+    .report-mini-time { margin: 8px 0 0; color: var(--light); font-size: 10px; }
+
+    .empty-mini {
+      display: block;
+      padding: 20px 12px;
+      border: 1px dashed #CFE2DC;
+      border-radius: 18px;
+      background: #FAFDFC;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .tip-card {
+      display: block;
+      margin-top: 12px;
+      padding: 15px;
+      border: 1px solid #F2E8D0;
+      border-radius: 18px;
+      background: #FFFCF4;
+    }
+    .tip-label {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FCEBC8;
+      color: var(--amber);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .tip-title { margin: 8px 0 0; font-size: 15px; font-weight: 600; }
+    .tip-desc { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .tip-more { margin-top: 9px; color: var(--primary); font-size: 12px; font-weight: 500; }
+
+    /* ===== 上报表单 ===== */
+    .form-card {
+      margin-bottom: 12px;
+      padding: 15px;
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .form-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .form-title { display: flex; align-items: center; margin: 0; font-size: 15px; font-weight: 600; }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 22px;
+      text-align: center;
+    }
+    .form-optional { color: var(--light); font-size: 11px; }
+
+    .photo-picker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 170px;
+      border: 1.5px dashed #BFDCD5;
+      border-radius: 14px;
+      background: #F8FCFA;
+    }
+    .photo-picker:disabled { opacity: 0.65; cursor: default; }
+    .photo-plus { color: var(--primary); font-size: 30px; font-weight: 300; line-height: 1; }
+    .photo-picker-text { margin-top: 6px; color: var(--primary); font-size: 13px; font-weight: 500; }
+    .photo-picker-tip { margin-top: 4px; color: var(--light); font-size: 11px; }
+
+    .photo-preview-wrap { position: relative; }
+    .photo-preview {
+      display: block;
+      width: 100%;
+      height: 190px;
+      border-radius: 14px;
+      background: #EDF5F2;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .photo-remove {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.65);
+      color: #FFFFFF;
+      font-size: 20px;
+      line-height: 24px;
+      text-align: center;
+    }
+    .photo-replace {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.55);
+      color: #FFFFFF;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    .helper-text { margin: 9px 0 0; color: var(--light); font-size: 11px; line-height: 1.6; }
+
+    .text-input, .textarea {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      background: #F8FAFC;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .text-input { height: 44px; }
+    .textarea { height: 110px; line-height: 1.6; resize: none; }
+    .text-input::placeholder, .textarea::placeholder { color: var(--light); }
+    .text-input:focus, .textarea:focus { border-color: var(--primary); background: #FFFFFF; }
+
+    .quick-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .quick-chip {
+      padding: 5px 11px;
+      border: 1px solid #DDEAE6;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #475569;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .quick-chip.active { border-color: var(--primary); background: #ECF9F6; color: var(--primary); font-weight: 600; }
+    .counter { margin-top: 5px; color: var(--light); font-size: 11px; text-align: right; }
+    .submit-note { margin: 12px 0 0; color: var(--light); font-size: 11px; line-height: 1.6; text-align: center; }
+
+    /* ===== 记录 ===== */
+    .records-summary {
+      margin-bottom: 12px;
+      padding: 17px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 16px 32px rgba(15, 118, 110, 0.2);
+    }
+    .summary-label { color: rgba(255, 255, 255, 0.78); font-size: 11px; letter-spacing: 1px; }
+    .summary-count { margin-top: 4px; font-size: 34px; font-weight: 700; line-height: 1.1; }
+    .summary-sub { margin-top: 6px; color: rgba(255, 255, 255, 0.82); font-size: 11px; }
+
+    .report-card {
+      margin-bottom: 12px;
+      padding: 15px;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .report-head { display: flex; align-items: center; justify-content: space-between; }
+    .report-location { margin: 9px 0 0; font-size: 15px; font-weight: 600; line-height: 1.45; }
+    .report-desc {
+      margin: 6px 0 0;
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .report-photo {
+      display: block;
+      width: 100%;
+      height: 170px;
+      margin-top: 10px;
+      border-radius: 12px;
+      background: #EDF5F2;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .report-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 9px;
+      color: var(--light);
+      font-size: 11px;
+    }
+    .demo-badge { padding: 2px 8px; border-radius: 999px; background: #F1F5F9; color: var(--muted); font-size: 10px; }
+
+    .empty-box {
+      margin-top: 34px;
+      padding: 30px 18px;
+      border-radius: 20px;
+      background: var(--card);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .empty-icon { font-size: 48px; line-height: 1; }
+    .empty-title { margin: 12px 0 0; font-size: 17px; font-weight: 600; }
+    .empty-desc { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .empty-cta { width: 140px; min-height: 40px; margin: 16px auto 0; font-size: 13px; }
+
+    /* ===== 知识 ===== */
+    .knowledge-header { margin: 2px 2px 14px; }
+    .knowledge-eyebrow { color: var(--primary); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; }
+    .knowledge-heading { margin: 6px 0 0; font-size: 21px; font-weight: 700; line-height: 1.35; }
+
+    .emergency-card {
+      padding: 14px;
+      border: 1px solid #F7D8D2;
+      border-radius: 18px;
+      background: #FFF8F6;
+      box-shadow: 0 8px 24px rgba(185, 28, 28, 0.05);
+    }
+    .emergency-title { color: #7F1D1D; font-size: 14px; font-weight: 600; }
+    .emergency-row { display: flex; gap: 7px; margin-top: 10px; }
+    .emergency-item {
+      flex: 1;
+      padding: 9px 4px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      text-align: center;
+    }
+    .emergency-label { color: var(--muted); font-size: 11px; }
+    .emergency-phone { margin-top: 3px; color: #DC2626; font-size: 18px; font-weight: 700; line-height: 1.2; }
+    .emergency-tip { margin: 9px 0 0; color: #B45353; font-size: 10px; text-align: center; }
+
+    .knowledge-list { margin-top: 14px; }
+    .knowledge-card {
+      margin-bottom: 12px;
+      padding: 15px;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .knowledge-head { display: flex; align-items: center; }
+    .knowledge-icon {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 22px;
+      line-height: 44px;
+      text-align: center;
+    }
+    .tone-fire { background: #FEE2E2; }
+    .tone-electric { background: #FEF3C7; }
+    .tone-lab { background: #EDE9FE; }
+    .tone-environment { background: #D1FAE5; }
+    .tone-facility { background: #DBEAFE; }
+    .tone-other { background: #E2E8F0; }
+    .knowledge-headtext { flex: 1; min-width: 0; margin-left: 10px; }
+    .knowledge-category { color: var(--primary); font-size: 10.5px; font-weight: 600; }
+    .knowledge-title { margin: 3px 0 0; font-size: 15px; font-weight: 600; line-height: 1.45; }
+    .knowledge-desc { margin: 9px 0 0; color: #475569; font-size: 13px; line-height: 1.7; }
+    .knowledge-action {
+      margin-top: 9px;
+      padding: 10px 11px;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      background: #F8FCFA;
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .action-label { display: block; margin-bottom: 3px; color: var(--primary); font-size: 10.5px; font-weight: 600; letter-spacing: 0.5px; }
+
+    /* ===== AI 小助手 ===== */
+    .assistant-hero {
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 60%, var(--primary-deep) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 16px 32px rgba(15, 118, 110, 0.2);
+    }
+    .assistant-hero-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .assistant-hero-title { margin: 10px 0 0; font-size: 21px; font-weight: 700; line-height: 1.3; }
+    .assistant-hero-sub { margin: 6px 0 0; color: rgba(255, 255, 255, 0.78); font-size: 12px; line-height: 1.65; }
+    .ask-card {
+      margin-top: 12px;
+      padding: 15px;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .ask-card .field-title.first { margin-top: 0; }
+    .ask-card .btn-primary { margin-top: 10px; }
+    .mode-note { margin: 9px 0 0; color: var(--light); font-size: 10.5px; line-height: 1.6; text-align: center; }
+
+    .result-card {
+      margin-top: 12px;
+      padding: 15px;
+      border-top: 4px solid #CBD5E1;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .result-card.level-high { border-top-color: #DC2626; }
+    .result-card.level-medium { border-top-color: #F59E0B; }
+    .result-card.level-low { border-top-color: var(--primary); }
+    .result-top { display: flex; align-items: center; justify-content: space-between; }
+    .result-kicker { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.5px; }
+    .level-badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.4; }
+    .level-badge.level-high { background: #FEE2E2; color: var(--red); }
+    .level-badge.level-medium { background: #FEF3C7; color: var(--amber); }
+    .level-badge.level-low { background: #D1FAE5; color: var(--green); }
+    .result-summary { margin: 10px 0 0; color: #334155; font-size: 13.5px; line-height: 1.7; }
+    .suggestion-list { margin-top: 11px; padding-top: 3px; border-top: 1px solid #EEF4F1; }
+    .suggestion-item { display: flex; align-items: flex-start; margin-top: 8px; }
+    .suggestion-dot { flex: 0 0 auto; width: 6px; height: 6px; margin: 7px 8px 0 0; border-radius: 50%; background: var(--primary); }
+    .suggestion-text { flex: 1; color: #475569; font-size: 12.5px; line-height: 1.65; }
+    .result-actions { margin-top: 14px; }
+    .result-source { margin: 8px 0 0; color: var(--light); font-size: 10px; text-align: center; }
+    .result-actions .btn-secondary { margin-top: 0; }
+
+    /* ===== 底部导航 ===== */
+    .bottom-nav {
+      flex: 0 0 auto;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+      border-top: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+    .tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 6px 0 5px;
+      color: #94A3B8;
+      font-size: 10.5px;
+      line-height: 1.2;
+      gap: 2px;
+    }
+    .tab svg { width: 23px; height: 23px; }
+    .tab.active { color: var(--primary); font-weight: 600; }
+
+    /* ===== 浮层 ===== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      z-index: 100;
+      max-width: min(88vw, 360px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(2, 6, 23, 0.88);
+    }
+    .lightbox img { display: block; max-width: 100%; max-height: 84vh; border-radius: 12px; object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 28px;
+      line-height: 40px;
+      text-align: center;
+    }
+
+    .noscript { margin: 16px; padding: 16px; border: 1px solid #F3D9A4; border-radius: 12px; background: #FFF7E6; color: #92400E; }
+
+    @media (max-width: 540px) {
+      body { display: block; background: var(--bg); }
+      .app-shell {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <noscript><div class="noscript">这个文件版 App 需要浏览器启用 JavaScript 才能运行。</div></noscript>
+
+  <div class="app-shell" id="appShell">
+    <header class="navbar">
+      <button type="button" class="nav-back" id="navBack" aria-label="返回首页" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5 8 12l7 7" />
+        </svg>
+      </button>
+      <div class="nav-title" id="navTitle">校园安全随手拍</div>
+      <span class="file-badge">文件版</span>
+    </header>
+
+    <main class="content" id="content">
+      <div class="storage-warn" id="storageWarn" hidden>当前浏览器没有开启本地存储，刷新或关闭后记录可能丢失。建议使用 Edge / Chrome 直接打开这个文件。</div>
+
+      <!-- ========== 首页 ========== -->
+      <section class="view" id="view-home" data-view="home">
+        <div class="home-top">
+          <div>
+            <h1 class="greeting" id="greeting">你好，安全守护者</h1>
+            <p class="greeting-sub">今天也一起，把校园变得更安全一点</p>
+          </div>
+          <div class="avatar" aria-hidden="true">安</div>
+        </div>
+
+        <section class="hero" aria-label="快捷上报">
+          <div class="hero-circle"></div>
+          <div class="hero-body">
+            <p class="hero-eyebrow">校园安全 · 随手可做</p>
+            <h2 class="hero-title">发现隐患，随手拍下</h2>
+            <p class="hero-desc">拍照、选类型、填地点，30 秒完成上报。</p>
+            <a class="hero-btn" href="#report">立即上报</a>
+          </div>
+          <div class="hero-mark" aria-hidden="true">✓</div>
+        </section>
+
+        <a class="stats-card" href="#records" aria-label="查看我的上报记录">
+          <div class="stat">
+            <div class="stat-num" id="statTotal">0</div>
+            <div class="stat-label">我的上报</div>
+          </div>
+          <div class="stat-line"></div>
+          <div class="stat">
+            <div class="stat-num" id="statPending">0</div>
+            <div class="stat-label">待处理</div>
+          </div>
+          <div class="stat-line"></div>
+          <div class="stat">
+            <div class="stat-num" id="statDone">0</div>
+            <div class="stat-label">已处理</div>
+          </div>
+        </a>
+
+        <a class="assistant-card" href="#assistant">
+          <div class="assistant-icon" aria-hidden="true">AI</div>
+          <div class="assistant-info">
+            <div class="assistant-title">AI 安全小助手</div>
+            <div class="assistant-sub">不确定风险等级？输入描述，获取处理建议</div>
+          </div>
+          <div class="chevron" aria-hidden="true">›</div>
+        </a>
+
+        <div class="section-head">
+          <h2 class="section-title">最近上报</h2>
+          <a class="section-more" href="#records">查看全部 ›</a>
+        </div>
+        <div id="homeRecent"></div>
+        <div id="dailyTip"></div>
+        <p class="footnote">演示版 · 数据保存在当前浏览器</p>
+      </section>
+
+      <!-- ========== 隐患上报 ========== -->
+      <section class="view" id="view-report" data-view="report">
+        <form id="reportForm" novalidate>
+          <section class="form-card">
+            <div class="form-head">
+              <h2 class="form-title"><span class="step-num">01</span>现场照片</h2>
+              <span class="form-optional">选填 · 建议上传</span>
+            </div>
+            <button type="button" class="photo-picker" id="photoPicker" aria-label="添加现场照片">
+              <span class="photo-plus" aria-hidden="true">＋</span>
+              <span class="photo-picker-text">添加现场照片</span>
+              <span class="photo-picker-tip">从相册选择或直接拍摄</span>
+            </button>
+            <div class="photo-preview-wrap" id="photoPreviewWrap" hidden>
+              <img class="photo-preview" id="photoPreview" alt="现场照片预览" />
+              <button type="button" class="photo-remove" id="photoRemove" aria-label="删除照片">×</button>
+              <button type="button" class="photo-replace" id="photoReplace">点击更换</button>
+            </div>
+            <p class="helper-text">建议拍下隐患全貌和周围环境，不要拍到人脸或隐私信息。</p>
+          </section>
+
+          <section class="form-card">
+            <div class="form-head">
+              <h2 class="form-title"><span class="step-num">02</span>隐患类型</h2>
+              <span class="form-optional">必选</span>
+            </div>
+            <div class="chip-row" id="typeChips" role="group" aria-label="隐患类型"></div>
+          </section>
+
+          <section class="form-card">
+            <div class="form-head">
+              <h2 class="form-title"><span class="step-num">03</span>位置与描述</h2>
+              <span class="form-optional">必填</span>
+            </div>
+
+            <label class="field-title first" for="locationInput">在哪里发现的？</label>
+            <input class="text-input" id="locationInput" type="text" maxlength="60" autocomplete="off" placeholder="例如：6号宿舍楼 3层开水房" />
+            <div class="quick-row" id="quickLocations"></div>
+
+            <label class="field-title" for="descriptionInput">看到或担心什么？</label>
+            <textarea class="textarea" id="descriptionInput" maxlength="200" placeholder="简单写一下你看到的情况，例如：插排插了多个大功率电器，电线有点发热..."></textarea>
+            <div class="counter" id="descCounter">0/200</div>
+          </section>
+
+          <button class="btn-primary" id="submitReport" type="submit">提交上报</button>
+          <p class="submit-note">提交后会出现在「记录」页。文件版数据只保存在当前浏览器。</p>
+        </form>
+      </section>
+
+      <!-- ========== 我的上报 ========== -->
+      <section class="view" id="view-records" data-view="records">
+        <div id="recordsSummary"></div>
+        <div id="recordsList"></div>
+        <div class="empty-box" id="recordsEmpty" hidden>
+          <div class="empty-icon" aria-hidden="true">📭</div>
+          <div class="empty-title">还没有上报记录</div>
+          <div class="empty-desc">发现安全隐患时，拍下照片告诉我们。</div>
+          <a class="btn-primary empty-cta" href="#report">去上报</a>
+        </div>
+        <p class="footnote">演示版 · 数据保存在当前浏览器，换浏览器不会同步</p>
+      </section>
+
+      <!-- ========== 安全知识 ========== -->
+      <section class="view" id="view-knowledge" data-view="knowledge">
+        <div class="knowledge-header">
+          <div class="knowledge-eyebrow">安全知识</div>
+          <h2 class="knowledge-heading">每天记住一点，遇事少一点慌</h2>
+        </div>
+
+        <section class="emergency-card" aria-label="紧急电话">
+          <div class="emergency-title">紧急情况，先保证自身安全</div>
+          <div class="emergency-row">
+            <a class="emergency-item" href="tel:119">
+              <div class="emergency-label">火警</div>
+              <div class="emergency-phone">119</div>
+            </a>
+            <a class="emergency-item" href="tel:120">
+              <div class="emergency-label">急救</div>
+              <div class="emergency-phone">120</div>
+            </a>
+            <a class="emergency-item" href="tel:110">
+              <div class="emergency-label">报警</div>
+              <div class="emergency-phone">110</div>
+            </a>
+          </div>
+          <div class="emergency-tip">真机点击号码会尝试拨打；演示时注意不要误触</div>
+        </section>
+
+        <div class="knowledge-list" id="knowledgeList"></div>
+        <p class="footnote">内容仅作校园日常安全提醒，紧急情况请拨打上方电话。</p>
+      </section>
+
+      <!-- ========== AI 小助手 ========== -->
+      <section class="view" id="view-assistant" data-view="assistant">
+        <section class="assistant-hero" aria-label="AI 安全建议">
+          <span class="assistant-hero-badge">AI · 安全建议</span>
+          <h2 class="assistant-hero-title">拿不准风险大小？</h2>
+          <p class="assistant-hero-sub">描述你看到的隐患，小助手会给出一个初步判断和处理建议。</p>
+        </section>
+
+        <section class="ask-card">
+          <div class="field-title first">隐患类型 <span class="field-optional">可选</span></div>
+          <div class="chip-row" id="assistantTypes" role="group" aria-label="AI 分析使用的隐患类型"></div>
+
+          <label class="field-title" for="assistantDescription">描述你看到的情况</label>
+          <textarea class="textarea" id="assistantDescription" maxlength="200" placeholder="例如：宿舍楼走廊里有插排插着三个电器，电线摸起来有点热..."></textarea>
+          <div class="counter" id="assistantCounter">0/200</div>
+
+          <button class="btn-primary" id="assistantAsk" type="button">获取安全建议</button>
+          <p class="mode-note" id="assistantMode">本地规则演示模式 · 建议仅供参考，紧急情况请直接拨打 119/120</p>
+        </section>
+
+        <div id="assistantResult"></div>
+        <p class="footnote">安全无小事。遇到明火、漏电、燃气泄漏等情况，请先远离现场并联系老师或拨打紧急电话。</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="底部导航">
+      <a class="tab" href="#home" data-view="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 10.5 12 3.5l8.5 7" />
+          <path d="M5.5 9.5V20h13V9.5" />
+          <path d="M9.5 20v-5.5h5V20" />
+        </svg>
+        <span>首页</span>
+      </a>
+      <a class="tab" href="#report" data-view="report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1 1 0 0 1 1-1Z" />
+          <circle cx="12" cy="13.5" r="3.3" />
+        </svg>
+        <span>上报</span>
+      </a>
+      <a class="tab" href="#records" data-view="records">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="4.5" width="14" height="16" rx="2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <path d="M9 11h6M9 14.5h6M9 18h4" />
+        </svg>
+        <span>记录</span>
+      </a>
+      <a class="tab" href="#knowledge" data-view="knowledge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 6.5c-2-1.5-4.5-2-7-1.5v12c2.5-.5 5 0 7 1.5 2-1.5 4.5-2 7-1.5v-12c-2.5-.5-5 0-7 1.5Z" />
+          <path d="M12 6.5v12" />
+        </svg>
+        <span>知识</span>
+      </a>
+    </nav>
+  </div>
+
+  <input type="file" id="photoInput" accept="image/*" hidden />
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭图片预览">×</button>
+    <img id="lightboxImage" alt="上报照片预览" />
+  </div>
+
+  <script>
+(function () {
+      'use strict';
+
+      /* ============================================================
+       * 校园安全随手拍 · 文件版
+       * 单文件 App：直接双击用浏览器打开即可，无需服务器。
+       * 数据保存在浏览器 localStorage；照片压缩后以 Data URL 保存。
+       * 修改时请同时检查微信小程序里的同名页面，保持功能一致。
+       * ============================================================ */
+
+      const APP_VERSION = '0.2.0-file';
+      const HAZARD_TYPES = [
+        { key: 'electric', label: '用电安全' },
+        { key: 'fire', label: '消防安全' },
+        { key: 'facility', label: '设施设备' },
+        { key: 'environment', label: '环境卫生' },
+        { key: 'other', label: '其他' }
+      ];
+      const TYPE_MAP = HAZARD_TYPES.reduce((map, item) => {
+        map[item.key] = item;
+        return map;
+      }, {});
+      const STATUS_MAP = {
+        reported: { label: '已上报' },
+        processing: { label: '处理中' },
+        done: { label: '已处理' }
+      };
+      const QUICK_LOCATIONS = ['宿舍楼', '教学楼', '食堂', '实验楼', '图书馆'];
+      const STORAGE_KEYS = {
+        reports: 'campus_safety_reports_v1',
+        seeded: 'campus_safety_reports_v1_seeded',
+        draft: 'campus_safety_report_draft_v1'
+      };
+      const ROUTES = ['home', 'report', 'records', 'knowledge', 'assistant'];
+      const TITLES = {
+        home: '校园安全随手拍',
+        report: '隐患上报',
+        records: '我的上报',
+        knowledge: '安全知识',
+        assistant: 'AI 安全小助手'
+      };
+
+      const KNOWLEDGE = [
+        {
+          id: 'fire-corridor',
+          category: '消防安全',
+          title: '楼道不堆物，逃生路要通',
+          desc: '纸箱、旧家具等杂物会堵塞疏散通道，也可能被烟头引燃。',
+          action: '发现杂物堆放，拍照上报；不要将电动车或电池带入室内充电。',
+          icon: '🔥',
+          tone: 'fire'
+        },
+        {
+          id: 'electric-socket',
+          category: '用电安全',
+          title: '插排不串联，大功率别共用',
+          desc: '一个插排接多个大功率电器，容易过载发热；被压住、破损的电线也有隐患。',
+          action: '电线发热、插头发黑或有焦味时，先断电并远离，联系宿管或电工处理。',
+          icon: '⚡',
+          tone: 'electric'
+        },
+        {
+          id: 'ebike',
+          category: '消防安全',
+          title: '电动车不进楼，电池不入户',
+          desc: '电动车和电池在室内、楼道充电，一旦起火会迅速产生浓烟并封堵逃生通道。',
+          action: '到集中充电点充电；发现电池鼓包、异味或私自拉线充电，及时上报。',
+          icon: '🛵',
+          tone: 'fire'
+        },
+        {
+          id: 'lab',
+          category: '实验室',
+          title: '化学品看标签，离开关电源',
+          desc: '不明容器、混放试剂和无人看守的加热设备，都是实验室常见风险点。',
+          action: '不随意触碰不明化学品；发现泄漏、异味或设备异常，立即离开并告知老师。',
+          icon: '🧪',
+          tone: 'lab'
+        },
+        {
+          id: 'wet-floor',
+          category: '防滑',
+          title: '地面有水渍，先提醒再处理',
+          desc: '楼梯口、食堂和洗手间附近的积水，容易让人滑倒。',
+          action: '能安全处理就放置提示牌；不能处理时上报位置，提醒路过同学绕行。',
+          icon: '💧',
+          tone: 'environment'
+        },
+        {
+          id: 'facility',
+          category: '设施设备',
+          title: '松动破损，别等“下次再说”',
+          desc: '松动的灯罩、破损的护栏、摇晃的桌椅，都可能在某个瞬间造成伤害。',
+          action: '拍清位置和破损处，说明具体楼栋楼层，提交上报并提醒同学暂时远离。',
+          icon: '🔧',
+          tone: 'facility'
+        },
+        {
+          id: 'extinguisher',
+          category: '应急技能',
+          title: '灭火器四步：提、拔、握、压',
+          desc: '先判断火势和自身退路；火势已大或浓烟蔓延时，不要冒险灭火。',
+          action: '提灭火器、拔保险销、握喷管对准根部、压把手；同时呼喊他人报警并撤离。',
+          icon: '🧯',
+          tone: 'fire'
+        },
+        {
+          id: 'evacuate',
+          category: '应急疏散',
+          title: '遇火不乘电梯，低姿捂鼻撤离',
+          desc: '火灾中的浓烟比明火更危险，电梯可能断电停运。',
+          action: '保持冷静，沿安全出口指示撤离；用湿毛巾捂住口鼻、低姿前进，到集合点报数。',
+          icon: '🚪',
+          tone: 'other'
+        }
+      ];
+
+      const $ = (selector, root) => (root || document).querySelector(selector);
+      const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function pad(number) {
+        return number < 10 ? '0' + number : String(number);
+      }
+
+      function formatReportTime(timestamp) {
+        const time = Number(timestamp) || 0;
+        if (!time) return '';
+        const date = new Date(time);
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const yesterdayStart = todayStart - 24 * 60 * 60 * 1000;
+        const clock = pad(date.getHours()) + ':' + pad(date.getMinutes());
+        if (time >= todayStart) return '今天 ' + clock;
+        if (time >= yesterdayStart) return '昨天 ' + clock;
+        return (date.getMonth() + 1) + '月' + date.getDate() + '日 ' + clock;
+      }
+
+      function getGreeting() {
+        const hour = new Date().getHours();
+        if (hour < 5) return '夜深了';
+        if (hour < 11) return '早上好';
+        if (hour < 14) return '中午好';
+        if (hour < 18) return '下午好';
+        return '晚上好';
+      }
+
+      function getDayIndex(total) {
+        if (!total || total < 1) return 0;
+        const now = new Date();
+        const yearStart = new Date(now.getFullYear(), 0, 0).getTime();
+        const day = Math.floor((now.getTime() - yearStart) / (24 * 60 * 60 * 1000));
+        return day % total;
+      }
+
+      function isSafeImageDataUrl(value) {
+        return typeof value === 'string' &&
+          /^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(value);
+      }
+
+      function showToast(message, duration) {
+        const element = $('#toast');
+        element.textContent = message;
+        element.classList.add('show');
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => {
+          element.classList.remove('show');
+        }, duration || 1800);
+      }
+
+      /* ---------------- 浏览器本地存储 ---------------- */
+
+      const storage = (function () {
+        const memory = new Map();
+        let available = true;
+        try {
+          const probe = '__campus_safety_probe__';
+          window.localStorage.setItem(probe, '1');
+          window.localStorage.removeItem(probe);
+        } catch (error) {
+          available = false;
+        }
+
+        return {
+          available: available,
+          read: function (key, fallback) {
+            try {
+              if (available) {
+                const raw = window.localStorage.getItem(key);
+                return raw === null ? fallback : JSON.parse(raw);
+              }
+            } catch (error) {
+              // JSON 损坏或存储被禁止时，退回内存值。
+            }
+            return memory.has(key) ? memory.get(key) : fallback;
+          },
+          write: function (key, value) {
+            if (available) {
+              window.localStorage.setItem(key, JSON.stringify(value));
+            } else {
+              memory.set(key, value);
+            }
+          },
+          remove: function (key) {
+            if (available) {
+              window.localStorage.removeItem(key);
+            } else {
+              memory.delete(key);
+            }
+          }
+        };
+      })();
+
+      /* ---------------- 记录数据与示例数据 ---------------- */
+
+      let reportState = emptyReportState();
+      let assistantState = {
+        type: '',
+        description: '',
+        result: null,
+        loading: false
+      };
+      let assistantRequestSeq = 0;
+      let photoBusy = false;
+
+      function emptyReportState() {
+        return {
+          type: '',
+          location: '',
+          description: '',
+          photoPath: '',
+          submitting: false
+        };
+      }
+
+      function readReportsRaw() {
+        const stored = storage.read(STORAGE_KEYS.reports, []);
+        return Array.isArray(stored) ? stored : [];
+      }
+
+      function writeReports(list) {
+        storage.write(STORAGE_KEYS.reports, list);
+      }
+
+      function decorateReport(report) {
+        const type = TYPE_MAP[report.type] || TYPE_MAP.other;
+        const statusKey = STATUS_MAP[report.status] ? report.status : 'reported';
+        const status = STATUS_MAP[statusKey];
+        return Object.assign({}, report, {
+          type: type.key,
+          status: statusKey,
+          typeLabel: type.label,
+          statusLabel: status.label,
+          timeText: formatReportTime(report.createdAt)
+        });
+      }
+
+      function getReports() {
+        return readReportsRaw()
+          .slice()
+          .sort((a, b) => b.createdAt - a.createdAt)
+          .map(decorateReport);
+      }
+
+      function getStats(reports) {
+        const list = reports || getReports();
+        return {
+          total: list.length,
+          pending: list.filter((item) => item.status !== 'done').length,
+          done: list.filter((item) => item.status === 'done').length
+        };
+      }
+
+      function buildDemoReports() {
+        const now = Date.now();
+        const hour = 60 * 60 * 1000;
+        const day = 24 * hour;
+        return [
+          {
+            id: 'demo-electric-1',
+            type: 'electric',
+            location: '6号宿舍楼 3层开水房',
+            description: '插排插了多个大功率电器，电线有些发热，旁边还堆着纸箱。',
+            photoPath: '',
+            status: 'reported',
+            createdAt: now - 3 * hour,
+            isDemo: true
+          },
+          {
+            id: 'demo-fire-1',
+            type: 'fire',
+            location: '教学楼 A 座 2层东侧楼梯间',
+            description: '楼梯口放着两把旧椅子和纸箱，通行宽度变窄。',
+            photoPath: '',
+            status: 'processing',
+            createdAt: now - day - 2 * hour,
+            isDemo: true
+          },
+          {
+            id: 'demo-facility-1',
+            type: 'facility',
+            location: '实验楼 1层走廊',
+            description: '走廊顶部有一盏灯罩松动，经过时有些担心。',
+            photoPath: '',
+            status: 'done',
+            createdAt: now - 3 * day,
+            isDemo: true
+          }
+        ];
+      }
+
+      function seedDemoReports() {
+        if (storage.read(STORAGE_KEYS.seeded, false)) return;
+        try {
+          if (readReportsRaw().length === 0) {
+            writeReports(buildDemoReports());
+          }
+          storage.write(STORAGE_KEYS.seeded, true);
+        } catch (error) {
+          console.error('初始化示例数据失败', error);
+        }
+      }
+
+      function createReport(payload) {
+        const now = Date.now();
+        const type = TYPE_MAP[payload.type] ? payload.type : 'other';
+        const report = {
+          id: 'report-' + now + '-' + Math.random().toString(36).slice(2, 6),
+          type: type,
+          location: String(payload.location || '').trim(),
+          description: String(payload.description || '').trim(),
+          photoPath: payload.photoPath || '',
+          status: 'reported',
+          createdAt: now,
+          isDemo: false
+        };
+        const list = readReportsRaw();
+        list.unshift(report);
+        writeReports(list);
+        return decorateReport(report);
+      }
+
+      /* ---------------- 静态内容 ---------------- */
+
+      function buildStaticViews() {
+        const reportTypes = HAZARD_TYPES.map((type) =>
+          '<button type="button" class="chip" data-type="' + escapeHtml(type.key) + '" aria-pressed="false">' +
+          escapeHtml(type.label) + '</button>'
+        ).join('');
+        $('#typeChips').innerHTML = reportTypes;
+
+        const assistantTypes = HAZARD_TYPES.map((type) =>
+          '<button type="button" class="chip" data-assistant-type="' + escapeHtml(type.key) + '" aria-pressed="false">' +
+          escapeHtml(type.label) + '</button>'
+        ).join('');
+        $('#assistantTypes').innerHTML = assistantTypes;
+
+        $('#quickLocations').innerHTML = QUICK_LOCATIONS.map((place) =>
+          '<button type="button" class="quick-chip" data-place="' + escapeHtml(place) + '">' +
+          escapeHtml(place) + '</button>'
+        ).join('');
+
+        $('#knowledgeList').innerHTML = KNOWLEDGE.map((item) =>
+          '<article class="knowledge-card">' +
+            '<div class="knowledge-head">' +
+              '<div class="knowledge-icon tone-' + escapeHtml(item.tone) + '" aria-hidden="true">' + escapeHtml(item.icon) + '</div>' +
+              '<div class="knowledge-headtext">' +
+                '<div class="knowledge-category">' + escapeHtml(item.category) + '</div>' +
+                '<h3 class="knowledge-title">' + escapeHtml(item.title) + '</h3>' +
+              '</div>' +
+            '</div>' +
+            '<p class="knowledge-desc">' + escapeHtml(item.desc) + '</p>' +
+            '<div class="knowledge-action"><span class="action-label">怎么做</span>' + escapeHtml(item.action) + '</div>' +
+          '</article>'
+        ).join('');
+      }
+
+      /* ---------------- 首页 ---------------- */
+
+      function renderHome() {
+        const reports = getReports();
+        const stats = getStats(reports);
+        $('#greeting').textContent = getGreeting() + '，安全守护者';
+        $('#statTotal').textContent = stats.total;
+        $('#statPending').textContent = stats.pending;
+        $('#statDone').textContent = stats.done;
+
+        const recent = reports.slice(0, 2);
+        $('#homeRecent').innerHTML = recent.length
+          ? recent.map((report) =>
+              '<article class="report-mini">' +
+                '<div class="report-mini-top">' +
+                  '<span class="type-pill type-' + report.type + '">' + escapeHtml(report.typeLabel) + '</span>' +
+                  '<span class="status-badge status-' + report.status + '">' + escapeHtml(report.statusLabel) + '</span>' +
+                '</div>' +
+                '<h3 class="report-mini-location">' + escapeHtml(report.location) + '</h3>' +
+                '<p class="report-mini-desc">' + escapeHtml(report.description) + '</p>' +
+                '<p class="report-mini-time">' + escapeHtml(report.timeText) + '</p>' +
+              '</article>'
+            ).join('')
+          : '<a class="empty-mini" href="#report">还没有上报记录，点击这里开始第一条 ›</a>';
+
+        const tip = KNOWLEDGE[getDayIndex(KNOWLEDGE.length)];
+        $('#dailyTip').innerHTML =
+          '<a class="tip-card" href="#knowledge">' +
+            '<span class="tip-label">' + escapeHtml(tip.category) + '</span>' +
+            '<h3 class="tip-title">' + escapeHtml(tip.title) + '</h3>' +
+            '<p class="tip-desc">' + escapeHtml(tip.desc) + '</p>' +
+            '<div class="tip-more">查看全部安全知识 ›</div>' +
+          '</a>';
+      }
+
+      /* ---------------- 上报表单 ---------------- */
+
+      function updateReportTypeChips() {
+        $$('#typeChips .chip').forEach((button) => {
+          const active = button.dataset.type === reportState.type;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      function updateQuickLocationChips() {
+        $$('#quickLocations .quick-chip').forEach((button) => {
+          button.classList.toggle('active', button.dataset.place === reportState.location);
+        });
+      }
+
+      function updatePhotoUI() {
+        const hasPhoto = Boolean(reportState.photoPath);
+        $('#photoPicker').hidden = hasPhoto;
+        $('#photoPreviewWrap').hidden = !hasPhoto;
+        if (hasPhoto) {
+          $('#photoPreview').src = reportState.photoPath;
+        } else {
+          $('#photoPreview').removeAttribute('src');
+        }
+      }
+
+      function syncReportView() {
+        updateReportTypeChips();
+        updateQuickLocationChips();
+        $('#locationInput').value = reportState.location;
+        $('#descriptionInput').value = reportState.description;
+        $('#descCounter').textContent = reportState.description.length + '/200';
+        updatePhotoUI();
+
+        const submit = $('#submitReport');
+        submit.disabled = reportState.submitting;
+        submit.textContent = reportState.submitting ? '正在上报...' : '提交上报';
+      }
+
+      function handleReportSubmit(event) {
+        event.preventDefault();
+        if (reportState.submitting) return;
+
+        const type = reportState.type;
+        const location = reportState.location.trim();
+        const description = reportState.description.trim();
+
+        if (!type) {
+          showToast('请先选择隐患类型');
+          return;
+        }
+        if (!location) {
+          showToast('请填写隐患位置');
+          $('#locationInput').focus();
+          return;
+        }
+        if (!description) {
+          showToast('请简单描述一下情况');
+          $('#descriptionInput').focus();
+          return;
+        }
+
+        reportState.submitting = true;
+        syncReportView();
+
+        try {
+          createReport({
+            type: type,
+            location: location,
+            description: description,
+            photoPath: reportState.photoPath
+          });
+          reportState = emptyReportState();
+          syncReportView();
+          showToast('上报成功');
+          navigate('records');
+        } catch (error) {
+          console.error('保存上报失败', error);
+          reportState.submitting = false;
+          syncReportView();
+          showToast('保存失败：浏览器存储空间不足，请换一张小一点的照片', 2400);
+        }
+      }
+
+      /* ---------------- 照片选择与压缩 ---------------- */
+
+      function compressImage(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('读取图片失败'));
+          reader.onload = () => {
+            const image = new Image();
+            image.onerror = () => reject(new Error('图片无法解码'));
+            image.onload = () => {
+              const maxSide = 800;
+              let width = image.naturalWidth || image.width;
+              let height = image.naturalHeight || image.height;
+              if (!width || !height) {
+                reject(new Error('图片尺寸无效'));
+                return;
+              }
+              const scale = Math.min(1, maxSide / Math.max(width, height));
+              width = Math.max(1, Math.round(width * scale));
+              height = Math.max(1, Math.round(height * scale));
+
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const context = canvas.getContext('2d');
+              if (!context) {
+                reject(new Error('浏览器不支持图片压缩'));
+                return;
+              }
+              context.fillStyle = '#FFFFFF';
+              context.fillRect(0, 0, width, height);
+              context.drawImage(image, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', 0.72));
+            };
+            image.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handlePhotoSelected(event) {
+        const input = event.target;
+        const file = input.files && input.files[0];
+        input.value = '';
+        if (!file || photoBusy) return;
+        if (!file.type || file.type.indexOf('image/') !== 0) {
+          showToast('请选择图片文件');
+          return;
+        }
+        if (file.size > 20 * 1024 * 1024) {
+          showToast('图片太大，请换一张');
+          return;
+        }
+
+        photoBusy = true;
+        try {
+          const dataUrl = await compressImage(file);
+          if (!isSafeImageDataUrl(dataUrl)) {
+            throw new Error('压缩结果不是有效图片');
+          }
+          reportState.photoPath = dataUrl;
+          updatePhotoUI();
+          showToast('照片已添加');
+        } catch (error) {
+          console.error('处理照片失败', error);
+          showToast('这张照片无法读取，请换一张 JPG 或 PNG');
+        } finally {
+          photoBusy = false;
+        }
+      }
+
+      /* ---------------- 记录页 ---------------- */
+
+      function renderRecords() {
+        const reports = getReports();
+        const stats = getStats(reports);
+        const summary = $('#recordsSummary');
+        const list = $('#recordsList');
+        const empty = $('#recordsEmpty');
+
+        if (reports.length) {
+          summary.hidden = false;
+          empty.hidden = true;
+          summary.innerHTML =
+            '<section class="records-summary">' +
+              '<div class="summary-label">我的安全上报</div>' +
+              '<div class="summary-count">' + stats.total + '</div>' +
+              '<div class="summary-sub">待处理 ' + stats.pending + ' 条 · 已处理 ' + stats.done + ' 条</div>' +
+            '</section>';
+
+          list.innerHTML = reports.map((report) => {
+            const photo = isSafeImageDataUrl(report.photoPath)
+              ? '<img class="report-photo" src="' + escapeHtml(report.photoPath) + '" alt="上报照片" loading="lazy" />'
+              : '';
+            const demo = report.isDemo ? '<span class="demo-badge">示例数据</span>' : '';
+            return (
+              '<article class="report-card">' +
+                '<div class="report-head">' +
+                  '<span class="type-pill type-' + report.type + '">' + escapeHtml(report.typeLabel) + '</span>' +
+                  '<span class="status-badge status-' + report.status + '">' + escapeHtml(report.statusLabel) + '</span>' +
+                '</div>' +
+                '<h3 class="report-location">' + escapeHtml(report.location) + '</h3>' +
+                '<p class="report-desc">' + escapeHtml(report.description) + '</p>' +
+                photo +
+                '<div class="report-foot"><span>' + escapeHtml(report.timeText) + '</span>' + demo + '</div>' +
+              '</article>'
+            );
+          }).join('');
+        } else {
+          summary.hidden = true;
+          summary.innerHTML = '';
+          list.innerHTML = '';
+          empty.hidden = false;
+        }
+      }
+
+      /* ---------------- AI 本地规则 ---------------- */
+
+      const TYPE_ADVICE = {
+        electric: [
+          '不要直接触碰发热、破损或裸露的电线和插座，先提醒周围同学远离。',
+          '联系宿管、后勤或电工处理；如果出现冒烟、火花或焦味，立即切断电源并拨打 119。'
+        ],
+        fire: [
+          '不要围观或自行处理明火，先确保自己处在安全位置。',
+          '火势有扩大迹象时立即拨打 119，并从安全出口撤离，不要乘坐电梯。'
+        ],
+        facility: [
+          '不要继续使用或攀爬受损设施，提醒附近同学暂时远离。',
+          '记下具体楼栋和楼层并尽快上报，等待后勤或专业维修人员处理。'
+        ],
+        environment: [
+          '先放置警示或提醒同学绕行，避免滑倒、绊倒。',
+          '如果水渍、杂物范围较大，联系物业或后勤清理，并查找原因。'
+        ],
+        other: [
+          '先远离可能存在危险的区域，不要独自冒险处理。',
+          '拍照记录位置并尽快上报，紧急情况请联系老师或拨打 119/120。'
+        ]
+      };
+
+      const HIGH_RISK_WORDS = [
+        '着火', '起火', '明火', '冒烟', '火花', '漏电', '触电', '燃气', '煤气',
+        '爆炸', '坍塌', '坠落', '受伤', '困人', '晕倒', '刺鼻', '有毒', '严重'
+      ];
+      const MEDIUM_RISK_WORDS = [
+        '发热', '破损', '裸露', '松动', '堵塞', '积水', '湿滑', '异味', '倾斜',
+        '摇晃', '漏液', '漏水', '损坏', '断裂', '太暗', '不亮', '老化'
+      ];
+      const LEVEL_META = {
+        high: {
+          label: '请立即处理',
+          summary: '描述里有需要马上警惕的信号，请优先保证自身安全，不要自行冒险处理。'
+        },
+        medium: {
+          label: '建议尽快上报',
+          summary: '存在需要尽快关注的风险，建议先提醒周围同学，再尽快上报。'
+        },
+        low: {
+          label: '可先上报确认',
+          summary: '目前描述的风险信号不明显，可以先记录并上报，由老师或后勤进一步确认。'
+        }
+      };
+
+      function includesAny(text, words) {
+        return words.some((word) => text.indexOf(word) !== -1);
+      }
+
+      function localSuggestion(payload) {
+        const description = String(payload.description || '');
+        const type = TYPE_ADVICE[payload.type] ? payload.type : 'other';
+        let level = 'low';
+        if (includesAny(description, HIGH_RISK_WORDS)) {
+          level = 'high';
+        } else if (includesAny(description, MEDIUM_RISK_WORDS)) {
+          level = 'medium';
+        }
+
+        const meta = LEVEL_META[level];
+        const suggestions = TYPE_ADVICE[type].slice(0, 2);
+        if (level === 'high') {
+          suggestions.unshift('先远离现场，确保自身安全；不要开关电器或使用明火；如有人员受伤、明火或浓烟，立刻拨打 119/120 并通知老师或保卫处。');
+        } else if (level === 'medium') {
+          suggestions.push('尽快通过小程序或文件版上报，等待专业人员处理；期间提醒同学不要靠近。');
+        } else {
+          suggestions.push('可以先上报，让老师或后勤进一步确认；如果情况有变化，请及时补充描述。');
+        }
+
+        return {
+          level: level,
+          levelLabel: meta.label,
+          summary: meta.summary,
+          suggestions: suggestions.slice(0, 3),
+          source: 'local'
+        };
+      }
+
+      function updateAssistantChips() {
+        $$('#assistantTypes .chip').forEach((button) => {
+          const active = button.dataset.assistantType === assistantState.type;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      function setAssistantBusy(busy) {
+        const button = $('#assistantAsk');
+        button.disabled = busy;
+        button.textContent = busy ? '正在分析...' : '获取安全建议';
+      }
+
+      function syncAssistantView() {
+        $('#assistantDescription').value = assistantState.description;
+        $('#assistantCounter').textContent = assistantState.description.length + '/200';
+        updateAssistantChips();
+        setAssistantBusy(assistantState.loading);
+        renderAssistantResult();
+      }
+
+      function cancelAssistantRequest() {
+        assistantRequestSeq += 1;
+        if (assistantState.loading) {
+          assistantState.loading = false;
+          setAssistantBusy(false);
+        }
+        assistantState.result = null;
+      }
+
+      function handleAssistantAsk() {
+        if (assistantState.loading) return;
+        const description = assistantState.description.trim();
+        if (description.length < 4) {
+          showToast('再多写几个字描述一下');
+          return;
+        }
+
+        const request = {
+          type: assistantState.type || 'other',
+          description: description
+        };
+        const seq = ++assistantRequestSeq;
+        assistantState.loading = true;
+        assistantState.result = null;
+        setAssistantBusy(true);
+        renderAssistantResult();
+
+        setTimeout(() => {
+          if (seq !== assistantRequestSeq) return;
+          assistantState.result = localSuggestion(request);
+          assistantState.loading = false;
+          setAssistantBusy(false);
+          renderAssistantResult();
+        }, 250);
+      }
+
+      function renderAssistantResult() {
+        const container = $('#assistantResult');
+        const result = assistantState.result;
+        if (!result) {
+          container.innerHTML = '';
+          return;
+        }
+        const suggestions = (result.suggestions || []).map((item) =>
+          '<div class="suggestion-item">' +
+            '<span class="suggestion-dot" aria-hidden="true"></span>' +
+            '<span class="suggestion-text">' + escapeHtml(item) + '</span>' +
+          '</div>'
+        ).join('');
+
+        container.innerHTML =
+          '<section class="result-card level-' + escapeHtml(result.level) + '">' +
+            '<div class="result-top">' +
+              '<span class="result-kicker">初步判断</span>' +
+              '<span class="level-badge level-' + escapeHtml(result.level) + '">' + escapeHtml(result.levelLabel) + '</span>' +
+            '</div>' +
+            '<p class="result-summary">' + escapeHtml(result.summary) + '</p>' +
+            '<div class="suggestion-list">' + suggestions + '</div>' +
+            '<div class="result-actions">' +
+              '<button type="button" class="btn-secondary" data-action="use-draft">用这段描述去上报</button>' +
+            '</div>' +
+            '<p class="result-source">由本地安全规则生成 · 演示兜底方案</p>' +
+          '</section>';
+      }
+
+      function handleUseAssistantDraft() {
+        if (!assistantState.result) return;
+        reportState.type = assistantState.type || 'other';
+        reportState.description = assistantState.description.trim();
+        navigate('report');
+        showToast('已填入小助手的描述');
+      }
+
+      /* ---------------- 路由 ---------------- */
+
+      function getRoute() {
+        const hash = (window.location.hash || '').replace(/^#/, '');
+        return ROUTES.indexOf(hash) !== -1 ? hash : 'home';
+      }
+
+      function navigate(route) {
+        if (getRoute() === route) {
+          handleRoute();
+        } else {
+          window.location.hash = route;
+        }
+      }
+
+      function handleRoute() {
+        const route = getRoute();
+        $$('.view').forEach((section) => {
+          section.classList.toggle('active', section.id === 'view-' + route);
+        });
+        $('#navTitle').textContent = TITLES[route];
+        $('#navBack').hidden = route !== 'assistant';
+        $('#bottomNav').hidden = route === 'assistant';
+        $$('.tab').forEach((tab) => {
+          tab.classList.toggle('active', tab.dataset.view === route);
+        });
+        $('#content').scrollTop = 0;
+        document.title = route === 'home' ? TITLES.home : TITLES[route] + ' · ' + TITLES.home;
+
+        if (route === 'home') renderHome();
+        if (route === 'report') syncReportView();
+        if (route === 'records') renderRecords();
+        if (route === 'assistant') syncAssistantView();
+      }
+
+      /* ---------------- 图片预览浮层 ---------------- */
+
+      function openLightbox(source) {
+        if (!isSafeImageDataUrl(source)) return;
+        $('#lightboxImage').src = source;
+        $('#lightbox').hidden = false;
+        $('#lightboxClose').focus();
+      }
+
+      function closeLightbox() {
+        $('#lightbox').hidden = true;
+        $('#lightboxImage').removeAttribute('src');
+      }
+
+      /* ---------------- 事件绑定与启动 ---------------- */
+
+      function bindEvents() {
+        $('#navBack').addEventListener('click', () => navigate('home'));
+
+        $('#reportForm').addEventListener('submit', handleReportSubmit);
+
+        $('#typeChips').addEventListener('click', (event) => {
+          const button = event.target.closest('button[data-type]');
+          if (!button) return;
+          reportState.type = button.dataset.type;
+          updateReportTypeChips();
+        });
+
+        $('#quickLocations').addEventListener('click', (event) => {
+          const button = event.target.closest('button[data-place]');
+          if (!button) return;
+          reportState.location = button.dataset.place;
+          $('#locationInput').value = reportState.location;
+          updateQuickLocationChips();
+        });
+
+        $('#locationInput').addEventListener('input', (event) => {
+          reportState.location = event.target.value;
+          updateQuickLocationChips();
+        });
+
+        $('#descriptionInput').addEventListener('input', (event) => {
+          reportState.description = event.target.value;
+          $('#descCounter').textContent = event.target.value.length + '/200';
+        });
+
+        $('#photoPicker').addEventListener('click', () => {
+          if (!reportState.submitting) $('#photoInput').click();
+        });
+        $('#photoReplace').addEventListener('click', () => {
+          if (!reportState.submitting) $('#photoInput').click();
+        });
+        $('#photoInput').addEventListener('change', handlePhotoSelected);
+        $('#photoRemove').addEventListener('click', () => {
+          reportState.photoPath = '';
+          updatePhotoUI();
+        });
+        $('#photoPreview').addEventListener('click', () => openLightbox($('#photoPreview').src));
+
+        $('#recordsList').addEventListener('click', (event) => {
+          const image = event.target.closest('img.report-photo');
+          if (image) openLightbox(image.src);
+        });
+
+        $('#assistantTypes').addEventListener('click', (event) => {
+          const button = event.target.closest('button[data-assistant-type]');
+          if (!button) return;
+          const key = button.dataset.assistantType;
+          assistantState.type = assistantState.type === key ? '' : key;
+          cancelAssistantRequest();
+          updateAssistantChips();
+          renderAssistantResult();
+        });
+
+        $('#assistantDescription').addEventListener('input', (event) => {
+          assistantState.description = event.target.value;
+          $('#assistantCounter').textContent = event.target.value.length + '/200';
+          if (assistantState.loading || assistantState.result) {
+            cancelAssistantRequest();
+            renderAssistantResult();
+          }
+        });
+
+        $('#assistantAsk').addEventListener('click', handleAssistantAsk);
+
+        $('#assistantResult').addEventListener('click', (event) => {
+          const button = event.target.closest('button[data-action="use-draft"]');
+          if (button) handleUseAssistantDraft();
+        });
+
+        $('#lightboxClose').addEventListener('click', closeLightbox);
+        $('#lightbox').addEventListener('click', (event) => {
+          if (event.target === $('#lightbox')) closeLightbox();
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !$('#lightbox').hidden) closeLightbox();
+        });
+
+        window.addEventListener('hashchange', handleRoute);
+      }
+
+      function init() {
+        buildStaticViews();
+        bindEvents();
+        if (!storage.available) {
+          $('#storageWarn').hidden = false;
+        }
+        seedDemoReports();
+        handleRoute();
+      }
+
+      // 供排查和后续测试使用的只读入口。
+      window.__campusSafetyFileApp = {
+        version: APP_VERSION,
+        getReports: getReports,
+        getStats: getStats
+      };
+
+      init();
+    })();
+  </script>
+</body>
+</html>

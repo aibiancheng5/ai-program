@@ -1,0 +1,22 @@
+{
+  "frontend": [
+    "miniprogram/app.js",
+    "miniprogram/app.json",
+    "miniprogram/app.wxss",
+    "miniprogram/pages/",
+    "miniprogram/data/",
+    "file-app/"
+  ],
+  "backend": [
+    "miniprogram/services/",
+    "miniprogram/utils/constants.js",
+    "miniprogram/utils/format.js",
+    "miniprogram/config.js",
+    "cloudfunctions/"
+  ],
+  "integration_delivery": [
+    "README.md",
+    "docs/",
+    "package.json"
+  ]
+}

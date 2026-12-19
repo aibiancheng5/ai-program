@@ -1,0 +1,96 @@
+<view class="page report-page">
+  <view class="form-card">
+    <view class="form-head">
+      <view class="form-title">
+        <view class="step-num">01</view>
+        <text>现场照片</text>
+      </view>
+      <view class="form-optional">选填 · 建议上传</view>
+    </view>
+
+    <view wx:if="{{!photoPath}}" class="photo-picker" bindtap="choosePhoto">
+      <view class="photo-plus">＋</view>
+      <view class="photo-picker-text">添加现场照片</view>
+      <view class="photo-picker-tip">从相册选择或直接拍摄</view>
+    </view>
+
+    <view wx:else class="photo-preview-wrap" bindtap="choosePhoto">
+      <image class="photo-preview" src="{{photoPath}}" mode="aspectFill"></image>
+      <view class="photo-remove" catchtap="removePhoto">×</view>
+      <view class="photo-replace">点击更换</view>
+    </view>
+
+    <view class="helper-text">建议拍下隐患全貌和周围环境，不要拍到人脸或隐私信息。</view>
+  </view>
+
+  <view class="form-card">
+    <view class="form-head">
+      <view class="form-title">
+        <view class="step-num">02</view>
+        <text>隐患类型</text>
+      </view>
+      <view class="form-optional">必选</view>
+    </view>
+
+    <view class="chip-row type-chip-row">
+      <view
+        class="chip {{type === item.key ? 'chip-active' : ''}}"
+        wx:for="{{types}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="selectType"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="form-card">
+    <view class="form-head">
+      <view class="form-title">
+        <view class="step-num">03</view>
+        <text>位置与描述</text>
+      </view>
+      <view class="form-optional">必填</view>
+    </view>
+
+    <view class="field-title field-title-first">在哪里发现的？</view>
+    <input
+      class="text-input"
+      placeholder="例如：6号宿舍楼 3层开水房"
+      placeholder-class="input-placeholder"
+      value="{{location}}"
+      maxlength="60"
+      confirm-type="done"
+      bindinput="onLocationInput"
+    />
+
+    <view class="quick-row">
+      <view
+        wx:for="{{quickLocations}}"
+        wx:key="*this"
+        class="quick-chip {{location === item ? 'quick-chip-active' : ''}}"
+        data-place="{{item}}"
+        bindtap="chooseLocation"
+      >{{item}}</view>
+    </view>
+
+    <view class="field-title">看到或担心什么？</view>
+    <textarea
+      class="textarea"
+      placeholder="简单写一下你看到的情况，例如：插排插了多个大功率电器，电线有点发热..."
+      placeholder-class="input-placeholder"
+      value="{{description}}"
+      maxlength="200"
+      bindinput="onDescriptionInput"
+    ></textarea>
+    <view class="counter">{{descLength}}/200</view>
+  </view>
+
+  <button
+    class="btn-primary submit-btn"
+    bindtap="submitReport"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+  >{{submitting ? '正在上报...' : '提交上报'}}</button>
+
+  <view class="submit-note">提交后会出现在「记录」页。演示版数据只保存在本机。</view>
+</view>

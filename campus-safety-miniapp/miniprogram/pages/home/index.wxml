@@ -1,0 +1,76 @@
+<view class="page home-page">
+  <view class="topline">
+    <view>
+      <view class="greeting">{{greeting}}，安全守护者</view>
+      <view class="greeting-sub">今天也一起，把校园变得更安全一点</view>
+    </view>
+    <view class="avatar">安</view>
+  </view>
+
+  <view class="hero">
+    <view class="hero-circle"></view>
+    <view class="hero-body">
+      <view class="hero-eyebrow">校园安全 · 随手可做</view>
+      <view class="hero-title">发现隐患，随手拍下</view>
+      <view class="hero-desc">拍照、选类型、填地点，30 秒完成上报。</view>
+      <button class="hero-btn" bindtap="goReport" hover-class="hero-btn-hover">立即上报</button>
+    </view>
+    <view class="hero-mark">✓</view>
+  </view>
+
+  <view class="stats-card" bindtap="goRecords" hover-class="card-hover">
+    <view class="stat">
+      <view class="stat-num">{{total}}</view>
+      <view class="stat-label">我的上报</view>
+    </view>
+    <view class="stat-line"></view>
+    <view class="stat">
+      <view class="stat-num">{{pending}}</view>
+      <view class="stat-label">待处理</view>
+    </view>
+    <view class="stat-line"></view>
+    <view class="stat">
+      <view class="stat-num">{{done}}</view>
+      <view class="stat-label">已处理</view>
+    </view>
+  </view>
+
+  <view class="assistant-card" bindtap="goAssistant" hover-class="card-hover">
+    <view class="assistant-icon">AI</view>
+    <view class="assistant-info">
+      <view class="assistant-title">AI 安全小助手</view>
+      <view class="assistant-sub">不确定风险等级？输入描述，获取处理建议</view>
+    </view>
+    <view class="chevron">›</view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-title">最近上报</view>
+    <view class="section-more" bindtap="goRecords">查看全部 ›</view>
+  </view>
+
+  <view wx:if="{{recent.length}}" class="recent-list">
+    <view class="report-mini" wx:for="{{recent}}" wx:key="id">
+      <view class="report-mini-top">
+        <view class="type-pill type-{{item.type}}">{{item.typeLabel}}</view>
+        <view class="status-badge status-{{item.status}}">{{item.statusLabel}}</view>
+      </view>
+      <view class="report-mini-location">{{item.location}}</view>
+      <view class="report-mini-desc">{{item.description}}</view>
+      <view class="report-mini-time">{{item.timeText}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-mini" bindtap="goReport">
+    还没有上报记录，点击这里开始第一条 ›
+  </view>
+
+  <view class="tip-card" bindtap="goKnowledge" hover-class="card-hover">
+    <view class="tip-label">{{dailyTip.category}}</view>
+    <view class="tip-title">{{dailyTip.title}}</view>
+    <view class="tip-desc">{{dailyTip.desc}}</view>
+    <view class="tip-more">查看全部安全知识 ›</view>
+  </view>
+
+  <view class="footnote">演示版 · 上报数据保存在本机</view>
+</view>

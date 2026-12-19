@@ -1,0 +1,13 @@
+{
+  "name": "campus-safety-target",
+  "version": "0.2.0",
+  "private": true,
+  "description": "校园安全隐患随手拍：微信小程序目标程序、文件版 App 与自动化检查",
+  "scripts": {
+    "test": "node tests/run-tests.cjs",
+    "test:structure": "node tests/structure.test.cjs",
+    "test:services": "node tests/services.test.cjs",
+    "test:pages": "node tests/pages.test.cjs",
+    "test:file-app": "node tests/file-app.test.cjs"
+  }
+}
