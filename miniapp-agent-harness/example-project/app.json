@@ -1,0 +1,4 @@
+{
+  "pages": ["pages/reservations/index"],
+  "window": {"navigationBarTitleText": "预约记录", "backgroundColor": "#f4f7f9"}
+}

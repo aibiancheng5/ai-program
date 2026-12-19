@@ -1,0 +1,48 @@
+﻿﻿[ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY] Aborted removal of modules directory due to no TTY
+
+If you are running pnpm in CI, set the CI environment variable to "true", or set "confirmModulesPurge" to "false".
+[WARN] The install that runs before scripts failed, so your node_modules may be out of sync with your lockfile. Set "verifyDepsBeforeRun: false" to skip this install.
+cmd.exe : $ tsc -p tsconfig.json
+所在位置 行:1 字符: 689
++ ... test & echo __EXIT__%ERRORLEVEL%'; & cmd.exe /c $cmdLine 2>&1 | Tee-O ...
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ tsc -p tsconfig.json:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY] Aborted removal of modules directory due to no TTY
+
+If you are running pnpm in CI, set the CI environment variable to "true", or set "confirmModulesPurge" to "false".
+[WARN] The install that runs before scripts failed, so your node_modules may be out of sync with your lockfile. Set "verifyDepsBeforeRun: false" to skip this install.
+$ node --test tests/*.test.mjs
+✔ 项目需求进入全部七个persona，公共角色规则和宿主工具/路径/验收配置原样保留 (15.3342ms)
+✔ 可编程入口兼容缺省空文本，并拒绝空白、非文本、超限或portable混用 (8.3953ms)
+✔ CLI读取带BOM的中文UTF-8需求，官方解析器可读七个定制预设 (179.3639ms)
+✔ CLI拒绝空白/超限/无效UTF-8需求及portable混用，不写出配置 (452.6888ms)
+✔ 旧demo命令仍生成七个预设；无brief的portable生成内容保持不变 (164.3399ms)
+✔ 真实文件变更、提交接收、命令日志和当前版本完成门槛 (193.9123ms)
+✔ UI人工待验不允许宣称完成 (139.1438ms)
+✔ 同ID检查命令改变后旧pass失效 (227.1213ms)
+✔ block后有界retry；旧attempt与旧Session迟到写均被拒绝 (152.7687ms)
+✔ 接收拒绝源码已变的提交；retry后也不能提交旧attempt产物 (62.0123ms)
+✔ 工具角色、写入范围、凭据与目录逃逸、盲目覆盖均受宿主校验 (53.6285ms)
+✔ 共享工作区串行领取，不能跨Session修改 (26.8659ms)
+✔ 产物被外部改写后哈希校验拒绝旧引用 (126.8166ms)
+✔ 检查修改源码即unknown，Agent不能自行清除，操作员核实后须重验 (139.3475ms)
+✔ 命令超时及取消保持unknown，不能据退出宣称无外部副作用 (475.0827ms)
+✔ 未知写操作意图保留后阻止后续修改和验收 (29.2222ms)
+✔ Windows大小写与尾点别名不能读取凭据/内部状态，列表与版本也排除这些文件 (14.1428ms)
+✔ 交付角色只能修改宿主授权的交付文档，不能写业务文件 (37.2294ms)
+✔ 失败命令把真实错误尾部返回模型，截断并隐藏格式密钥 (82.1086ms)
+✔ Windows目录junction不能绕过源码或内部产物路径边界 (21.7469ms)
+✔ 运行白名单允许总控等待/委派和5个只读Skill，子角色不能委派/等待或任意shell (1.7613ms)
+✔ 真实Cordis+RC ToolsService加载7个项目作用域并拒绝继承工具，插件卸载清理注册 (46.4588ms)
+✔ 生成配置通过RC官方schema；7个persona与限定Skill目录真实挂载并读取中文Skill (242.6692ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1888.8521
+__EXIT__0

@@ -1,0 +1,5 @@
+[
+  { "id": "structure", "kind": "command", "command": ["node", "scripts/check-structure.mjs"], "timeoutMs": 30000, "required": true },
+  { "id": "backend", "kind": "command", "command": ["node", "scripts/check-backend.mjs"], "timeoutMs": 30000, "required": true },
+  { "id": "wechat-ui", "kind": "manual", "required": true }
+]

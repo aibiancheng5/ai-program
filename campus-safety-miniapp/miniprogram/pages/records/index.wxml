@@ -1,11 +1,26 @@
 <view class="page records-page">
-  <view wx:if="{{reports.length}}" class="summary-card">
+  <view wx:if="{{hasAnyReports}}" class="summary-card">
     <view class="summary-label">我的安全上报</view>
     <view class="summary-count">{{stats.total}}</view>
     <view class="summary-sub">待处理 {{stats.pending}} 条 · 已处理 {{stats.done}} 条</view>
   </view>
 
-  <view wx:if="{{reports.length}}" class="records-list">
+  <view wx:if="{{hasAnyReports}}" class="filter-panel">
+    <scroll-view class="filter-scroll" scroll-x="true">
+      <view class="filter-chips">
+        <view
+          wx:for="{{filters}}"
+          wx:key="key"
+          class="filter-chip {{activeFilter === item.key ? 'filter-chip-active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="selectFilter"
+        >{{item.label}}</view>
+      </view>
+    </scroll-view>
+    <view class="filter-result">{{filterLabel}} · 当前显示 {{visibleCount}} 条</view>
+  </view>
+
+  <view wx:if="{{hasVisibleReports}}" class="records-list">
     <view class="report-card" wx:for="{{reports}}" wx:key="id">
       <view class="report-head">
         <view class="type-pill type-{{item.type}}">{{item.typeLabel}}</view>
@@ -29,6 +44,12 @@
         <text wx:if="{{item.isDemo}}" class="demo-badge">示例数据</text>
       </view>
     </view>
+  </view>
+
+  <view wx:elif="{{hasAnyReports}}" class="empty-box filter-empty">
+    <view class="empty-icon">🔍</view>
+    <view class="empty-title">该类型暂无上报记录</view>
+    <view class="empty-desc">切换其他类型看看</view>
   </view>
 
   <view wx:else class="empty-box">

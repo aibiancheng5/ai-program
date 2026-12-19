@@ -1,0 +1,31 @@
+# 交付核对报告：记录页按类型筛选（F 集成交付，task_b74dbf086a4049e6956d561297938f90，attempt 1）
+
+## 1. 结论摘要
+
+- 业务源码版本（改动后）：`sha256:00a1fa246d029a73058c12f678aafbb30a2a50f4402ca2c8fc9ed3800cb0da0a`（基线 `sha256:0328ee99...e7d57`）；业务源码本轮未再改动，仅交付文档更新。
+- 最终交付版本（含本轮 `README.md`、`docs/` 更新）：`sha256:4ae8b5df7c2a196ebe19e4dd65c68d8178e9f1a3e78d25c317d203592681efdd`（最终检查 versionBefore = versionAfter）。
+- 修改的交付文档：`README.md`、`docs/软件大纲.md`（仅第 3.4 节）、新建 `docs/记录筛选交付说明.md`。未修改 `package.json`、业务源码、`tests/`、`harness/`、`file-app/` 及 `.miniapp-agent/` 状态。
+- 最终检查 runId `check_6605c96c0a454a9bbadf8f0922ecaaaf`：`campus-structure` pass/exit 0（3/3）、`campus-services` pass/exit 0（3/3）、`campus-pages` pass/exit 0（2/2，不含记录页筛选页面测试）、`campus-file-app` pass/exit 0（1/1）、`wechat-ui` manual_pending（未人工操作，不计通过）。
+- 本报告与任务提交只表示本轮交付文档工作交回总控，**不代表整个项目完成**；阻塞未解除、wechat-ui 未人工验证、文件版未同步筛选。
+
+## 2. 文档改动要点
+
+| 文件 | 改动要点 |
+|---|---|
+| `README.md` | “页面与使用路径”表“我的上报”行补充按类型筛选能力（全部/用电安全/消防安全/设施设备/环境卫生/其他，默认“全部”，顶部统计始终为全部记录，无结果有空态）；“自动化检查”改为真实用例数 9 条（结构 3/服务 3/页面 2/文件版 1，引用 runId `check_23b63e9ae6d64199807472f644f6bbed`），注明记录页筛选页面级测试未落地、wechat-ui 为 manual_pending；“当前限制”新增：本轮只改微信小程序记录页、文件版 file-app 未同步筛选；tests 写权限阻塞与测试草稿产物 ID；wechat-ui 待验；项目结构 docs 列表与“继续开发请先读”加入交付说明。检查命令未改，wechat-ui 说明未删。 |
+| `docs/软件大纲.md` | 仅改第 3.4 节“我的上报页”：补充筛选区规则——6 个固定筛选项与顺序、默认“全部”、列表只显示当前类型、结果行文案、统计基于全部记录且不随筛选变化、两种空态区分（底层无记录 vs 当前类型无结果）、筛选不改底层数据/存储 key/结构/状态枚举、重新进入（onShow）重置为“全部”、示例数据参与筛选且标记不变、数据来源改为 `getStats()` + `getReportsByType(activeFilter)`。其他章节未动。 |
+| `docs/记录筛选交付说明.md`（新建） | 本轮范围与非目标；代码版本与改动文件（3 个 records 页文件）；本地服务函数约定 v1（`HAZARD_FILTERS`、`getReportsByType`、`getStats`、`filterReports`，非 HTTP，不改存储 key/结构/状态枚举）；实际检查结果表（E 的 runId `check_23b63e9ae6d64199807472f644f6bbed`，逐条 status/exitCode/campus-pages 覆盖说明/wechat-ui manual_pending 原因）；产物 ID 清单与路径；已知阻塞与下一步；wechat-ui 人工验证步骤（微信开发者工具导入 `campus-safety-miniapp` 根目录、逐项点筛选、记录结果与截图，文件版另行走查）；剩余未完成项。 |
+
+## 3. 引用的检查与产物
+
+- E 独立检查 runId `check_23b63e9ae6d64199807472f644f6bbed`（业务源码版本 `00a1fa24...0da0a`）：campus-structure pass/exit 0、campus-services pass/exit 0、campus-pages pass/exit 0（仅基线 2 条）、campus-file-app pass/exit 0、wechat-ui manual_pending。
+- F 最终检查 runId `check_6605c96c0a454a9bbadf8f0922ecaaaf`（最终交付版本 `4ae8b5df...efdd`，含本轮文档更新）：同上四项 pass/exit 0（用例数 3/3/2/1），wechat-ui manual_pending。
+- 产物：`artifact_9774c3e1593844bba76713c83776289d`（需求与验收约定 v1：本地服务函数约定、AC-01~AC-12）、`artifact_0c2cd6b6dd06473fa012a03c5095fee3`（前端改动说明 v1）、`artifact_4d9a68066241437f85651bf033fba600`（测试验收报告，含 wechat-ui 人工步骤与未落地 tests/pages.test.cjs 草稿附录），以及本交付核对报告与 `docs/记录筛选交付说明.md`。
+- 前端实现任务已 accepted：task_d3ae12c2621c4c569e2e81c8e03b9f35；需求约定任务已 accepted：task_2b60eafaebaa468985fd6061241c5195；测试任务 task_ec276b1c59024441beef0a7312a669f0 状态 blocked（tests 写权限）。
+
+## 4. 遗留问题与下一步
+
+1. **阻塞：tests/ 写权限**。E 写 `tests/pages.test.cjs` 被宿主拒绝（“仅前后端可修改授权业务源码；交付角色仅修改授权交付文档。”）；`harness/write-scopes.json` 只有 frontend/backend/integration_delivery，无 verification/tests；`tests/pages.test.cjs` 保持基线 sha256 `2af8bcc7...0685a`。AC-11 页面级自动测试未落地，`campus-pages` 仅 2 条用例。本任务 F 写入范围仅为 `README.md`、`docs/`、`package.json`，**未修改** `harness/write-scopes.json`。下一步需总控另派具备 `harness/` 写权限的底座维护窗口为 verification 增加 `"tests/"`，再重派 E 按 `artifact_4d9a68066241437f85651bf033fba600` 附录落地 4 条用例并重跑四项命令检查，确认 `campus-pages` 实际输出包含新增用例（2→6 条）。
+2. **wechat-ui 人工待验**：保持 `manual_pending`，未执行、不得写成通过；步骤见 `docs/记录筛选交付说明.md` 第 7 节与测试报告第 5 节。
+3. **文件版筛选未同步**：`file-app/index.html` 本轮未改，文件版无筛选 UI；已在 README 当前限制与交付说明中写明。
+4. **范围外未实现**：真实 HTTP 后端、服务端持久化、登录/权限、云同步、审核后台/状态流转、通知、地图、AI 图片识别、支付、上架。

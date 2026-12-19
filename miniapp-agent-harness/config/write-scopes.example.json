@@ -1,0 +1,5 @@
+{
+  "frontend": ["app.js", "app.json", "app.wxss", "pages/", "components/"],
+  "backend": ["server/", "cloudfunctions/"],
+  "integration_delivery": ["README.md", "docs/"]
+}
