@@ -121,3 +121,55 @@
   margin: 32rpx auto 0;
   font-size: 27rpx;
 }
+
+.filter-panel {
+  margin-bottom: 24rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 12rpx 36rpx rgba(15, 23, 42, 0.05);
+}
+
+.filter-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.filter-chips {
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 4rpx;
+}
+
+.filter-chip {
+  flex: none;
+  margin-right: 16rpx;
+  padding: 12rpx 30rpx;
+  border-radius: 999rpx;
+  background: #EDF5F2;
+  color: #475569;
+  font-size: 26rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.filter-chip:last-child {
+  margin-right: 0;
+}
+
+.filter-chip-active {
+  background: #0F766E;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 8rpx 20rpx rgba(15, 118, 110, 0.24);
+}
+
+.filter-result {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #64748B;
+}
+
+.filter-empty {
+  margin-top: 24rpx;
+}

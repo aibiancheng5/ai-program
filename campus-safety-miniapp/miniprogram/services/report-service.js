@@ -91,6 +91,27 @@ function getReports() {
     .map(decorate);
 }
 
+// 归一化筛选值：缺省、空值、'all' 或未知值都表示“全部”，不新增业务类型。
+function normalizeFilterType(type) {
+  if (type === undefined || type === null || type === '' || type === 'all') {
+    return 'all';
+  }
+  return TYPE_MAP[type] ? type : 'all';
+}
+
+// 纯函数：只按类型返回新数组，不修改入参、不写入存储；统计仍由 getStats() 对全部记录计算。
+function filterReports(reports, type) {
+  const list = Array.isArray(reports) ? reports : [];
+  const filterType = normalizeFilterType(type);
+  if (filterType === 'all') return list.slice();
+  return list.filter((item) => item && item.type === filterType);
+}
+
+// 供页面使用的读取入口：读取全部记录后按类型筛选，默认“全部”。
+function getReportsByType(type) {
+  return filterReports(getReports(), type);
+}
+
 function getStats() {
   const list = readAll();
   return {
@@ -123,6 +144,8 @@ function createReport(payload) {
 module.exports = {
   seedDemoReports,
   getReports,
+  getReportsByType,
+  filterReports,
   getStats,
   createReport
 };

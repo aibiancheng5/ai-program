@@ -1,0 +1,342 @@
+{
+  "project": "@miniapp/dsh-project",
+  "version": "0.1.1",
+  "date": "2026-12-19",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 79,
+      "sha256": "84363ca819effbda797b1a383e921df837289df365a82659de757d983f989e37"
+    },
+    {
+      "path": ".npmrc",
+      "bytes": 95,
+      "sha256": "d0d3928f8ade6780409ac3f9a8a5157e9e36ad8506850ede406abe30b6ac21e8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9557,
+      "sha256": "0138c66d91cdf362bc5b290f0f8f57eea7cdca4613f3f3b8aec20102bcdb3f39"
+    },
+    {
+      "path": "config/build-config.mjs",
+      "bytes": 13415,
+      "sha256": "2c03d7c41e007f48bd928ed33fa28b67404ec94bb8dcbfe493ce88866b22fc23"
+    },
+    {
+      "path": "config/checks.example.json",
+      "bytes": 328,
+      "sha256": "52c285df936ce93f805af818f276288aa904f5a9013ba2f90e0e42f2b43b086b"
+    },
+    {
+      "path": "config/miniapp.patch.yml",
+      "bytes": 50262,
+      "sha256": "ec0912f4da736c56fdd91022c7ec05f85321d52e71a0f13121295d40341a177e"
+    },
+    {
+      "path": "config/write-scopes.example.json",
+      "bytes": 173,
+      "sha256": "1615402b11141871346386944c870f04c0f783400ec415e896cc05de2febb442"
+    },
+    {
+      "path": "dist/cli.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/cli.js",
+      "bytes": 2611,
+      "sha256": "d7e752eb5e2a76f9d14aa2fc4e47bdb691170d1269f9eb71a59fbef469fedb8e"
+    },
+    {
+      "path": "dist/cli.js.map",
+      "bytes": 2885,
+      "sha256": "46294c20132c148cb91bb83efa43bc7b1b966e3da6b662f27bf44bd250107009"
+    },
+    {
+      "path": "dist/contracts.d.ts",
+      "bytes": 3251,
+      "sha256": "a33f81809dc964ddfc44dc2f34352d5b313bc0db9fedcfd68d21ad0f2c8ff894"
+    },
+    {
+      "path": "dist/contracts.js",
+      "bytes": 180,
+      "sha256": "65c5a440d6d2ee92ea30cab53e24195e0dbaca1f14a47aab3baf40c95c5c339d"
+    },
+    {
+      "path": "dist/contracts.js.map",
+      "bytes": 223,
+      "sha256": "7285f2d1fa2e6b18c3da0dd558472f569c93195f78cb411bbcdc2ec1062ac7c8"
+    },
+    {
+      "path": "dist/engine.d.ts",
+      "bytes": 1093,
+      "sha256": "dd90ae5939cf7bda61554fb5d795e963715251440241dde2687f5d57088bd6c1"
+    },
+    {
+      "path": "dist/engine.js",
+      "bytes": 34253,
+      "sha256": "3824da7347ef1a1a04744bf24ea381006e7a20ca3322f8442312cf54d3b99e6e"
+    },
+    {
+      "path": "dist/engine.js.map",
+      "bytes": 35372,
+      "sha256": "f7e0dce1fbc4de9c3b81fd821f508eb127d6d04dcfa7071734950ee69a72f78f"
+    },
+    {
+      "path": "dist/index.d.ts",
+      "bytes": 5426,
+      "sha256": "4a36705f3c59ded718f5821df212df8008e3420d16c6f4d39b190cb5ccd37aee"
+    },
+    {
+      "path": "dist/index.js",
+      "bytes": 5093,
+      "sha256": "9f44b3d5deed755caa363584612ef70594628df88540a52ed8fb1b8fd0260c7a"
+    },
+    {
+      "path": "dist/index.js.map",
+      "bytes": 5128,
+      "sha256": "9c0021ec2d1a610f1ac81ff0b1123cd359f47d0cbb79f0dc8126aa35c388a148"
+    },
+    {
+      "path": "docs/runtime-tool-contract.md",
+      "bytes": 6596,
+      "sha256": "4f3582ec104b321d9940dca4801b34cc49dc516ca4e2104e25d20709d68e3bfe"
+    },
+    {
+      "path": "docs/交给开发AI_定制目标程序智能体.md",
+      "bytes": 5153,
+      "sha256": "ed9f13ba292e709dc4cb85b1fca38d0741716d4973c2a3f4f4f24cce2ee887da"
+    },
+    {
+      "path": "docs/学生分工开发与联调指南.md",
+      "bytes": 8764,
+      "sha256": "c4486a26074d4103bafe55f84ebfe6578dbe8e3957dc2d3b2e3aba4e5e7a79b9"
+    },
+    {
+      "path": "docs/按目标程序定制智能体.md",
+      "bytes": 6551,
+      "sha256": "3db44fd09a3fa12818cc9ae6853822a0a412406515e637c1beefe50b5640bb99"
+    },
+    {
+      "path": "docs/预设与提示词使用说明.md",
+      "bytes": 9951,
+      "sha256": "00c4eaa3b7f1b7a236315ff917de907a5019398f5048b12eedfc280573092848"
+    },
+    {
+      "path": "docs/验证范围.md",
+      "bytes": 3579,
+      "sha256": "e9e72157e820e3fe58d5285670843f1983a2545d928b90f0517b2deef17c0462"
+    },
+    {
+      "path": "example-project/README.md",
+      "bytes": 2181,
+      "sha256": "2a370811044b9156a06b433a34fc2871f5ac09e0a8e0db926c671218b9ff5bdd"
+    },
+    {
+      "path": "example-project/app.js",
+      "bytes": 84,
+      "sha256": "b2fb0981b335f5c6ba13c769fae4be88acd3ce8097bd25eb6d11f7188a730239"
+    },
+    {
+      "path": "example-project/app.json",
+      "bytes": 130,
+      "sha256": "fc491b8189fef7148aeb4b284e7c0d7edca59f2ec52fe5dc5512132c18488b38"
+    },
+    {
+      "path": "example-project/app.wxss",
+      "bytes": 64,
+      "sha256": "2f90069d2c8c3a77c7b86c2c6f906d3521477ad17f8d1afdf633ec7f0984453c"
+    },
+    {
+      "path": "example-project/pages/reservations/index.js",
+      "bytes": 1390,
+      "sha256": "b06b138d63ef213c877bfc092e1aa2fd7eb8fddfce865997687db1b7fe4e36c7"
+    },
+    {
+      "path": "example-project/pages/reservations/index.wxml",
+      "bytes": 664,
+      "sha256": "4b9174a84259f4c41cc1000528c3697eb8758d52e6d16e8221d4542ede58b4e7"
+    },
+    {
+      "path": "example-project/pages/reservations/index.wxss",
+      "bytes": 287,
+      "sha256": "b1699a65cbfc9622e6696a44c76728e566c7e4162b3baaac052a9a7985da0a65"
+    },
+    {
+      "path": "example-project/scripts/check-backend.mjs",
+      "bytes": 1401,
+      "sha256": "10057adf8c9fa8559faed9e2d93ced92d96d6188846d3c6d1f6bfdd776c893c2"
+    },
+    {
+      "path": "example-project/scripts/check-structure.mjs",
+      "bytes": 887,
+      "sha256": "daad479801a51c510395fcac740ffb92ae314a0f7cc964ee2a088adac2a66673"
+    },
+    {
+      "path": "example-project/server/domain.mjs",
+      "bytes": 1099,
+      "sha256": "1db5cce3ce0e4fb5fedab4ba9a200d1f3230a34af8f8363e358213e5cf99ca87"
+    },
+    {
+      "path": "example-project/server/server.mjs",
+      "bytes": 1438,
+      "sha256": "cac20e9edf7baa8be21dfac263b3090bbe7e7a8eb112eb5d095cc35c513dc4b6"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2264,
+      "sha256": "c57d9c6fcf7fc2515fbc92045b57cd484edb5ecfe06cf7284672b1cae5020ffd"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "bytes": 70256,
+      "sha256": "ce175af20cc4451b1dee821c5b6b996785639e8ef47bfdfe962ca660dce6c88e"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "bytes": 20,
+      "sha256": "0cae2ab16a3aa16bed51dbfe286f6db518c4cc40f22938b96c48dd03458daf8d"
+    },
+    {
+      "path": "prompts/backend.md",
+      "bytes": 2385,
+      "sha256": "1ef94cffd66f3b91150f30156148bca7b2dd48fec9bfcc46aced9fd2fd0238fe"
+    },
+    {
+      "path": "prompts/common.md",
+      "bytes": 2315,
+      "sha256": "c48048f09d236e2f9b050802ac8ee7986eab8dfaa19b64dc8d3fc99884688627"
+    },
+    {
+      "path": "prompts/coordinator.md",
+      "bytes": 3542,
+      "sha256": "302c686753a2652362e9349c46d1fa4872d16d76ed6dda5a05f22fa419c8cc0c"
+    },
+    {
+      "path": "prompts/frontend.md",
+      "bytes": 2243,
+      "sha256": "c19e4f3d1b06a7c3b1690bc4231126cfb210de8a1666b8fb49610a0a4e0d4e6a"
+    },
+    {
+      "path": "prompts/integration_delivery.md",
+      "bytes": 2315,
+      "sha256": "18cc5e6bb6519ea5b5f5ffe68356fa341016bd47ff04d5d1d8548843ed3502ba"
+    },
+    {
+      "path": "prompts/requirements_architecture.md",
+      "bytes": 2593,
+      "sha256": "842199114097a2a90fbb561030ce40f0bcd062aea095499240f16fa426c974c4"
+    },
+    {
+      "path": "prompts/ui_design.md",
+      "bytes": 2073,
+      "sha256": "24084c3a2a3c097acc5fe37f93702a73d79d807c56286585486366561390b0bc"
+    },
+    {
+      "path": "prompts/verification.md",
+      "bytes": 2435,
+      "sha256": "7f8c61cbcbe6326934adcfae9efe18a95f0ae51d1dd68667ab66c5d2c59dd679"
+    },
+    {
+      "path": "skills/miniapp-campus-safety/SKILL.md",
+      "bytes": 5533,
+      "sha256": "008b5f4abb8cb3a43f6af579ddb6e68d5fea05edb4084354b8079b2a23a12235"
+    },
+    {
+      "path": "skills/miniapp-project/SKILL.md",
+      "bytes": 1410,
+      "sha256": "0931e21369f897a8c3c88095b6e3d58098ad5bc16a7644a25902440c57c72e5d"
+    },
+    {
+      "path": "skills/miniapp-project/references/requirements-and-interface.md",
+      "bytes": 1094,
+      "sha256": "09093b75fd9ab300f5c712a6a4e40693e976f5e177632eb59cb41b10f4d9b1f0"
+    },
+    {
+      "path": "skills/miniapp-project/references/task-and-defect.md",
+      "bytes": 1184,
+      "sha256": "92cb6c273dbdfa738496da73d0ef2b27075f2d7fa360907428f3587ad27682b9"
+    },
+    {
+      "path": "skills/miniapp-project/references/verification-and-delivery.md",
+      "bytes": 1182,
+      "sha256": "1b0f4e8c94ee18fcc752ffaddd98c505353b3c9d8dc020e4abe1a577188aacdb"
+    },
+    {
+      "path": "skills/miniapp-requirements/SKILL.md",
+      "bytes": 1250,
+      "sha256": "4201329a5febb7360f102870b294cb782769d2addf52b03676d95aeec46f33ad"
+    },
+    {
+      "path": "skills/miniapp-task-handoff/SKILL.md",
+      "bytes": 1339,
+      "sha256": "8e00718f31518132655608096e71e108b05afb9ac17fd1efb1720a5e4d42f680"
+    },
+    {
+      "path": "skills/miniapp-verification/SKILL.md",
+      "bytes": 1338,
+      "sha256": "328ed12b5e1e7bc17feac98e58905c116f0c9798b919271df4d52e42aaaf9e36"
+    },
+    {
+      "path": "src/cli.ts",
+      "bytes": 2367,
+      "sha256": "d2385cb68eb52bc99317e5ca16892146a2eb89476077f8519987605ee985942c"
+    },
+    {
+      "path": "src/contracts.ts",
+      "bytes": 2808,
+      "sha256": "5f4a88df6c3443c25e3cfbdaceb9353b186972e98f6cc7aa3c76600f1d0bf376"
+    },
+    {
+      "path": "src/engine.ts",
+      "bytes": 30128,
+      "sha256": "4a19df263ff07b5e3a99fd5ff737bbf18e990664d45729618e0337b5df298fb1"
+    },
+    {
+      "path": "src/index.ts",
+      "bytes": 5144,
+      "sha256": "8557514ea637b0124c3899fae2528fdbc1585eef1f489d175f70e999285776c7"
+    },
+    {
+      "path": "templates/校园安全_写入范围示例.json",
+      "bytes": 428,
+      "sha256": "bee9c72c91cb05ea9dd8453da00b647c238f17546345180ff15e35f440fb56b9"
+    },
+    {
+      "path": "templates/校园安全_检查配置示例.json",
+      "bytes": 706,
+      "sha256": "7e7cb7bcdb33e7402725e709f390d965785d39cf4e376461e9b8a4bd4ffac6ca"
+    },
+    {
+      "path": "templates/校园安全_需求示例.md",
+      "bytes": 5004,
+      "sha256": "8e43f9186a96b221f51bb2c2c624b431410915bf57efd9bc27b43fc58bf68eec"
+    },
+    {
+      "path": "templates/目标程序需求表.md",
+      "bytes": 3197,
+      "sha256": "d751a5bd13dc904401f0a236832321dd72ae5bc9cfafa72f1f984aaf1d48bf4c"
+    },
+    {
+      "path": "tests/config.test.mjs",
+      "bytes": 5688,
+      "sha256": "6e3571c303d04c2ef8c25f11866e2066aca6e8261a20942e33b5c3d431016bf1"
+    },
+    {
+      "path": "tests/engine.test.mjs",
+      "bytes": 13762,
+      "sha256": "e7e5a32c0b8790a31bfa96cd4b44621388834e3eecc64cd5f3e8964e3584c9cb"
+    },
+    {
+      "path": "tests/plugin.test.mjs",
+      "bytes": 5962,
+      "sha256": "3ac13bc5f3781a62ab393b1b025e609453b2b519d602735359ea9bb3471f124a"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 281,
+      "sha256": "24ba102297437adffb77f28551595d471162315bb0f3bb813d8d3186648877bf"
+    }
+  ]
+}
